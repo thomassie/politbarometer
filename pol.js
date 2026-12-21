@@ -1,4 +1,4 @@
-/* Europe's Divides: "What changes between the poll and the projection?" (project name Politbarometer; D3 v7),
+/* German Democracy Lab: "What changes between the poll and the projection?" (project name Politbarometer; D3 v7),
    drawn into one element:
 
      <div id="politbarometer" data-base="https://<data host>/"></div>
@@ -38,10 +38,12 @@
   const FGW_FILES = FGW + 'Umfragen/Politbarometer/Langzeitentwicklung_-_Themen_im_Ueberblick/Politik_I/';
   const FGW_ARCHIVE = FGW + 'Umfragen/Politbarometer/Archiv/';
   const CITE = 'Forschungsgruppe Wahlen: Politbarometer';
+  const ZDF = 'https://www.zdf.de/magazine/politbarometer-344';
+  const FGW_HOME = FGW + 'Startseite/';
   root.innerHTML = `
 <div class="masthead wrap"${root.dataset.header === 'false' ? ' hidden' : ''}>
   <div class="masthead__text">
-    <p class="eyebrow">Europe&rsquo;s Divides</p>
+    <p class="eyebrow">German Democracy Lab</p>
     <h1>What changes between the poll and the projection${QDOT()}</h1>
     <p class="lede">One German election poll, two sets of party shares: what people told the pollsters, and what the pollsters expect them to do. Every <i>Politbarometer</i> since 2004.</p>
   </div>
@@ -55,7 +57,7 @@
     </div>
     <div class="block__body pol-prose">
       <h3>What do people say?</h3>
-      <p><i>Politbarometer</i> is the name of a programme of the German public broadcaster ZDF. The surveys behind it are conducted for ZDF by Forschungsgruppe Wahlen (FGW), a research institute in Mannheim. For a typical <i>Politbarometer</i>, FGW interviews around 1,250 people eligible to vote in Germany. One question, known as the <i lang="de">Sonntagsfrage</i>, asks them to imagine an election just a few days away.</p>
+      <p><a href="${ZDF}"><i>Politbarometer</i></a> is the name of a programme of the German public broadcaster ZDF. The surveys behind it are conducted for ZDF by <a href="${FGW_HOME}">Forschungsgruppe Wahlen</a> (FGW), a research institute in Mannheim. For a typical <i>Politbarometer</i>, FGW interviews around 1,250 people eligible to vote in Germany. One question, known as the <i lang="de">Sonntagsfrage</i>, asks them to imagine an election just a few days away.</p>
       <blockquote>If a federal election were held next Sunday, which party would you vote for?</blockquote>
       <h3>How do those answers become a measure of voting intention?</h3>
       <p>Imagine that younger voters make up a smaller share of the people interviewed than they do of the electorate. If every answer counted equally, younger voters would have too little influence on the result. Giving their answers a little more weight helps correct that imbalance.</p>
@@ -1106,7 +1108,7 @@
 <dt>The gap</dt>
 <dd>Projection minus voting intention for the same party in the same poll, in percentage points, from the figures as FGW published them. Nearly all are whole numbers; ${halves.length} ${halves.length === 1 ? 'poll has' : 'polls have'} half points (${andList(halves.map((w) => dayS(w.d)))}). Where a party has only one of the two figures there is no gap; nothing is estimated, interpolated or worked out by subtraction, and no poll is made to add up to 100%. The gap describes two readings of one survey. It does not show that individual voters switched parties.</dd>
 <dt>The polls</dt>
-<dd><i>Politbarometer</i> is a programme of the German public broadcaster <a href="https://www.zdf.de/magazine/politbarometer-344">ZDF</a>; Forschungsgruppe Wahlen (FGW) in Mannheim conducts the surveys for ZDF. This page holds ${num(M.releases)} polls published from ${day(M.first_release)} to ${day(M.last_release)}, ${num(M.paired_releases)} of them with both measures. ${only.length} have a projection only, each just before a federal election (${andList(only.map((w) => day(w.d)))}); they are left out of every comparison of the two measures. FGW&rsquo;s files go back to 1991; the page starts in January 2004, the first year of FGW&rsquo;s own archive of releases. The dates on the charts are publication dates. The lines join consecutive polls that have a figure and break where one is missing; a single figure between two gaps is a dot.</dd>
+<dd><a href="${ZDF}"><i>Politbarometer</i></a> is a programme of the German public broadcaster ZDF; <a href="${FGW_HOME}">Forschungsgruppe Wahlen</a> (FGW) in Mannheim conducts the surveys for ZDF. This page holds ${num(M.releases)} polls published from ${day(M.first_release)} to ${day(M.last_release)}, ${num(M.paired_releases)} of them with both measures. ${only.length} have a projection only, each just before a federal election (${andList(only.map((w) => day(w.d)))}); they are left out of every comparison of the two measures. FGW&rsquo;s files go back to 1991; the page starts in January 2004, the first year of FGW&rsquo;s own archive of releases. The dates on the charts are publication dates. The lines join consecutive polls that have a figure and break where one is missing; a single figure between two gaps is a dot.</dd>
 <dt>Survey period and people interviewed</dt>
 <dd>FGW&rsquo;s two files give one date per poll and neither the survey period nor the number of people interviewed. Both are taken from FGW&rsquo;s own release of the same date, in its <a href="${FGW_ARCHIVE}">archive</a>: ${num(withPeriod)} of ${num(M.releases)} polls. For the other ${noPeriod.length} the archive has no release that carries that date (${andList([...d3.rollup(noPeriod, (v) => v.length, (w) => w.d.slice(0, 4))].map(([y, n]) => `${n} in ${y}`))}); they are cited by their publication date.</dd>
 <dt>Corrections to FGW&rsquo;s files</dt>
@@ -1124,8 +1126,8 @@
 <dt>Towards the result</dt>
 <dd>Every poll with both measures is compared with the official result of the next federal election that took place, in the same six intervals of days. Per election and party the polls of an interval are averaged; &ldquo;All parties&rdquo; is the mean over the parties that have both figures in every poll before that election; then every election counts once. For 2021 the result as declared in 2021 is used.</dd>
 <dt>Sources</dt>
-<dd><i>Forschungsgruppe Wahlen: Politbarometer</i>, with the survey period of each poll, as FGW asks; the surveys are conducted for ZDF. Party shares: FGW&rsquo;s long-term series, the files <a href="${FGW_FILES}1_Projektion.xlsx">1_Projektion.xlsx</a> and <a href="${FGW_FILES}2_Stimmung.xlsx">2_Stimmung.xlsx</a>. Survey periods and people interviewed: FGW&rsquo;s <a href="${FGW_ARCHIVE}">releases</a>. Election results: Die Bundeswahlleiterin. The figures behind every chart are in <a href="${BASE}data/series.json">series.json</a>, <a href="${BASE}data/gap_stats.json">gap_stats.json</a>, <a href="${BASE}data/countdown.json">countdown.json</a>, <a href="${BASE}data/accuracy.json">accuracy.json</a> and <a href="${BASE}data/result_distance.json">result_distance.json</a>. FGW&rsquo;s files were last read on ${M.fetched_at ? dayS(M.fetched_at.slice(0, 10)) : '–'}.</dd>`;
-    $('#credit').textContent = 'Europe’s Divides · Data: Forschungsgruppe Wahlen: Politbarometer (surveys for ZDF), Die Bundeswahlleiterin · Built by Thomas Massie';
+<dd><i>Forschungsgruppe Wahlen: Politbarometer</i>, with the survey period of each poll, as <a href="${FGW_HOME}">Forschungsgruppe Wahlen</a> asks; the surveys are conducted for ZDF&rsquo;s programme <a href="${ZDF}"><i>Politbarometer</i></a>. Party shares: FGW&rsquo;s long-term series, the files <a href="${FGW_FILES}1_Projektion.xlsx">1_Projektion.xlsx</a> and <a href="${FGW_FILES}2_Stimmung.xlsx">2_Stimmung.xlsx</a>. Survey periods and people interviewed: FGW&rsquo;s <a href="${FGW_ARCHIVE}">releases</a>. Election results: Die Bundeswahlleiterin. The figures behind every chart are in <a href="${BASE}data/series.json">series.json</a>, <a href="${BASE}data/gap_stats.json">gap_stats.json</a>, <a href="${BASE}data/countdown.json">countdown.json</a>, <a href="${BASE}data/accuracy.json">accuracy.json</a> and <a href="${BASE}data/result_distance.json">result_distance.json</a>. FGW&rsquo;s files were last read on ${M.fetched_at ? dayS(M.fetched_at.slice(0, 10)) : '–'}.</dd>`;
+    $('#credit').textContent = 'German Democracy Lab · Data: Forschungsgruppe Wahlen: Politbarometer (surveys for ZDF), Die Bundeswahlleiterin · Built by Thomas Massie';
   }
 
   // ---------- start ----------

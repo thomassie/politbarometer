@@ -1,4 +1,4 @@
-/* Europe's Divides, "What changes between the poll and the projection?" (Politbarometer): styles, all scoped under
+/* German Democracy Lab, "What changes between the poll and the projection?" (Politbarometer): styles, all scoped under
    .pol so they cannot touch the host page. The base (layout, type, switches, tooltip, table, footer) is the same as
    the other pages'; colours come from the host's tokens (--paper, --ink, --muted, --rule, --red, --blue, --link), so
    the page follows the host's light and dark themes; theme.css defines them for the standalone page. Layout reacts
