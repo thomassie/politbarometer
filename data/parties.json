@@ -1,0 +1,12 @@
+[
+	{"k":"cdu_csu","n":"CDU/CSU","de":"CDU/CSU","o":1,"f":null,"note":"Published together; in the official results the votes of CDU and CSU are added before dividing","pairs":478,"d0":"2002-01-11","d1":"2026-12-10"},
+	{"k":"spd","n":"SPD","de":"SPD","o":2,"f":null,"note":null,"pairs":478,"d0":"2002-01-11","d1":"2026-12-10"},
+	{"k":"gruene","n":"Greens","de":"Grüne","o":3,"f":null,"note":null,"pairs":478,"d0":"2002-01-11","d1":"2026-12-10"},
+	{"k":"fdp","n":"FDP","de":"FDP","o":4,"f":null,"note":null,"pairs":467,"d0":"2002-01-11","d1":"2026-12-10"},
+	{"k":"linke","n":"The Left","de":"Linke","o":5,"f":null,"note":"Listed as PDS until 2005, Linke.PDS until 2007, then Die Linke; one continuous series","pairs":477,"d0":"2002-01-11","d1":"2026-12-10"},
+	{"k":"afd","n":"AfD","de":"AfD","o":6,"f":"2013-02-06","note":null,"pairs":259,"d0":"2013-04-26","d1":"2026-12-10"},
+	{"k":"fw","n":"Free Voters","de":"Freie Wähler","o":7,"f":null,"note":"Listed separately only in some releases (2021, 2023 to 2024)","pairs":12,"d0":"2021-05-21","d1":"2024-03-08"},
+	{"k":"bsw","n":"BSW","de":"BSW","o":8,"f":"2024-01-08","note":null,"pairs":35,"d0":"2024-01-12","d1":"2025-09-19"},
+	{"k":"piraten","n":"Pirates","de":"Piraten","o":9,"f":"2006-09-10","note":"Listed separately from 2011 to 2013","pairs":29,"d0":"2011-09-23","d1":"2013-10-18"},
+	{"k":"others","n":"Others","de":"Sonstige","o":10,"f":null,"note":"All parties without a figure of their own in that release; its composition changes","pairs":247,"d0":"2002-01-11","d1":"2026-12-10"}
+]

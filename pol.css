@@ -1,0 +1,402 @@
+/* Europe's Divides, "What changes between the poll and the projection?" (Politbarometer): styles, all scoped under
+   .pol so they cannot touch the host page. The base (layout, type, switches, tooltip, table, footer) is the same as
+   the other pages'; colours come from the host's tokens (--paper, --ink, --muted, --rule, --red, --blue, --link), so
+   the page follows the host's light and dark themes; theme.css defines them for the standalone page. Layout reacts
+   to the width of its own container, not the screen. Colour means the party, and only the party: one colour per
+   party in both themes (--pol-<party>), always with its name beside it. Ink = both measures compared (hollow =
+   voting intention, filled = projection), red = the heading stops only. */
+.pol { container: pol / inline-size; position: relative; color: var(--ink); }
+/* Embedded (default): the host page provides width and side gutters. */
+.pol:not(.pol--standalone) .wrap { max-width: none; margin-inline: 0; padding-left: 0; padding-right: 0; }
+.pol:not(.pol--standalone) .masthead { padding-top: 0; }
+/* Shield from the host's global element styles (zero-specificity :where, so every rule below still wins). */
+.pol :where(h1, h2, h3, h4, p, ul, ol, li, dl, dt, dd, figure, blockquote, table, th, td, summary, label, select, button, span, b, em, small) {
+  color: inherit; font-family: inherit; letter-spacing: normal; text-transform: none; text-shadow: none; }
+.pol :where(a) { color: var(--link); text-decoration: underline; text-decoration-style: solid; }
+
+/* Layout: soft Bauhaus. An asymmetric two-column grid: a narrow rail carries each section's
+   heading and explanation, a wide field carries the chart. One column under 760px.
+   Colours come only from theme.css tokens. Type follows the main website: Arial for
+   headings, reading text and italic quotations; Google Sans Code for navigation and supporting
+   information (labels, axes, notes, figures in tables). */
+.pol {
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-support: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --on-yellow: #2D3238;          /* text on the yellow fill, same in both themes */
+  --radius: 0;
+  --gap: clamp(1.5rem, 4vw, 3rem);
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: clamp(1.5rem, 3vw, 1.875rem);
+  --step-3: clamp(2.5rem, 7vw, 4.5rem);
+  --hero: clamp(4rem, 14vw, 8.5rem);
+  --max: 1160px;
+}
+.pol *, .pol *::before, .pol *::after { box-sizing: border-box; }
+.pol [hidden] { display: none !important; }
+.pol {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.pol .wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.pol h1, .pol h2, .pol h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+.pol p { margin: 0; }
+.pol a { text-underline-offset: 0.18em; }
+.pol em, .pol q, .pol blockquote { font-family: var(--font-body); font-style: italic; }
+.pol blockquote { margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--yellow); font-size: var(--step-1); line-height: 1.45; }
+.pol .eyebrow {
+  font-family: var(--font-support);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* Heading stop: a drawn circle, 0.12em wide, 0.07em after the last letter (a typed full stop is square). Sits on the
+   baseline. */
+/* An inline graphic, not an empty box: every engine puts its bottom edge on the text baseline. */
+.pol .title-dot { display: inline-block; width: 0.12em; height: 0.12em; margin: 0 0 0 0.07em; padding: 0; vertical-align: baseline; overflow: visible; }
+.pol .title-dot circle { fill: var(--red); }
+/* ---------- Masthead ---------- */
+.pol .masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gap);
+  align-items: end;
+  padding-block: clamp(2.5rem, 7vw, 5rem) 0;
+}
+.pol .masthead__text { display: grid; gap: 1.25rem; max-width: 46rem; min-width: 0; }
+.pol .masthead h1 { font-size: var(--step-3); letter-spacing: -0.02em; }
+.pol .lede { font-size: var(--step-1); line-height: 1.45; max-width: 38rem; }
+
+/* ---------- Sections ---------- */
+.pol .block {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+.pol .block__rail { display: grid; gap: 0.875rem; align-content: start; min-width: 0; }
+.pol .block__rail h2 { font-size: var(--step-2); }
+.pol .block__rail p { color: var(--muted); max-width: 26rem; }
+.pol .block__body { display: grid; gap: 1.25rem; min-width: 0; align-content: start; }
+.pol .note { font-family: var(--font-support); font-size: var(--step--1); color: var(--muted); }
+/* ---------- Charts ---------- */
+.pol .chart { position: relative; width: 100%; min-width: 0; }
+.pol .chart svg { display: block; overflow: visible; }
+.pol .chart text { font-family: var(--font-support); font-size: 11.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.pol .chart .grid line { stroke: var(--rule); stroke-width: 1; shape-rendering: crispEdges; }
+.pol .chart .grid line.mid { stroke: var(--muted); stroke-opacity: 0.55; }
+
+.pol .chart .axis-title { font-family: var(--font-support); font-size: 12px; fill: var(--ink); }
+
+.pol .focus-ring { fill: none; stroke: var(--ink); stroke-width: 2px; pointer-events: none; }
+.pol .overlay { fill: transparent; }
+.pol .overlay:focus { outline: none; }
+.pol .overlay:focus-visible { stroke: var(--link); stroke-width: 2px; }
+.pol .tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(18rem, calc(100% - 8px));
+  padding: 0.75rem 0.875rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.pol .tooltip[hidden] { display: none; }
+.pol .tt__meta { font-family: var(--font-support); font-size: 0.75rem; color: var(--muted); }
+.pol .tt__title { font-weight: 500; margin: 0.2rem 0 0.5rem; }
+.pol .tt__rows { display: grid; gap: 0.2rem; margin: 0; }
+.pol .tt__rows div { display: flex; justify-content: space-between; gap: 1rem; }
+.pol .tt__rows dt { font-family: var(--font-support); font-size: 0.8125rem; display: flex; align-items: center; gap: 0.45rem; color: var(--muted); }
+.pol .tt__rows dd { margin: 0; font-family: var(--font-support); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+
+/* ---------- Filters & legend ---------- */
+.pol .filters { display: grid; gap: 0.5rem; }
+/* Switches ("bar index"): plain labels on a thin rule, a thick ink bar under the selected one.
+   Ink and paper only, so they never borrow the charts' colours or shapes. The rule runs the full
+   width of the column: a background repeating every 44px (the buttons' fixed height), so each
+   wrapped row on a phone gets its own full-width rule too. The bars are inset shadows, so nothing
+   shifts when the selection moves (Google Sans Code keeps its width at weight 500). */
+.pol .seg {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  background: repeating-linear-gradient(to bottom, transparent 0 43px, var(--rule) 43px 44px);
+}
+.pol .seg button {
+  font: inherit;
+  font-family: var(--font-support);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pol .seg button:hover { color: var(--ink); box-shadow: inset 0 -4px 0 var(--rule); }
+.pol .seg button[aria-pressed="true"] { color: var(--ink); font-weight: 500; box-shadow: inset 0 -4px 0 var(--ink); }
+.pol .seg button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (forced-colors: active) {
+  .pol .seg { background: none; }
+  .pol .seg button { border-bottom: 1px solid CanvasText; box-shadow: none; }
+  .pol .seg button[aria-pressed="true"] { border-bottom-width: 4px; }
+}
+.pol .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-family: var(--font-support); font-size: 0.875rem; }
+.pol .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.pol .legend .count { font-family: var(--font-support); font-size: 0.8125rem; color: var(--muted); }
+.pol .summary { font-family: var(--font-support); font-size: 0.875rem; color: var(--muted); }
+.pol .summary strong { color: var(--ink); font-weight: 500; }
+/* ---------- Table view ---------- */
+.pol .tableview summary { font-family: var(--font-support); font-size: 0.9375rem; cursor: pointer; color: var(--link); width: max-content; max-width: 100%; }
+.pol .tableview summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 0; }
+.pol .tablewrap { overflow-x: auto; max-height: 28rem; overflow-y: auto; margin-top: 0.75rem; border: 1px solid var(--rule); border-radius: 0; }
+.pol table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+.pol th, .pol td { text-align: left; padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.pol th { position: sticky; top: 0; background: var(--paper); font-family: var(--font-support); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+.pol td.num, .pol th.num { text-align: right; font-family: var(--font-support); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pol td.date { font-family: var(--font-support); white-space: nowrap; }
+
+/* ---------- Footer ---------- */
+.pol .foot { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.pol .foot h2 { font-size: var(--step-2); }
+.pol .foot ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; color: var(--muted); max-width: 44rem; }
+.pol .glossary { padding-bottom: 0; }
+.pol .glossary dl { margin: 0; display: grid; gap: 0.35rem 0; max-width: 44rem; }
+.pol .glossary dt { font-weight: 500; color: var(--ink); margin-top: 0.85rem; }
+.pol .glossary dt:first-child { margin-top: 0; }
+.pol .glossary dd { margin: 0; color: var(--muted); }
+.pol .glossary dd ul { margin: 0.4rem 0; }
+.pol .glossary b { font-weight: 500; color: var(--ink); }
+.pol .foot .credit { font-family: var(--font-support); margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); }
+
+/* ---------- Section links and "↑ Top" (design guide 2.4) ----------
+   One row of links to the sections first in the embed, "↑ Top" at the top right of every later section, on the line of
+   its rule. The host's scroll-padding-top is its header's height, so 0.75rem of scroll margin stops a target 0.75rem
+   below the header (the script computes the same when it scrolls). */
+.pol .sec-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; padding-block: 0.75rem; border-bottom: 1px solid var(--rule);
+  font-family: var(--font-support); font-size: 0.875rem; line-height: 1.5; }
+.pol .sec-nav a { color: var(--ink); }
+.pol .sec-nav:focus { outline: none; }
+.pol .sec-nav a:focus-visible, .pol .sec-top:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.pol .sec-nav, .pol h2[id] { scroll-margin-top: 0.75rem; }
+.pol h2[tabindex="-1"]:focus { outline: none; }
+.pol .block, .pol .foot { position: relative; }
+.pol .sec-top { position: absolute; top: 0.6rem; right: 0; z-index: 2; padding: 0.2rem 0; font-family: var(--font-support);
+  font-size: 0.8125rem; line-height: 1.5; color: var(--muted); text-decoration: none; }
+.pol .sec-top:hover, .pol .sec-top:focus-visible { color: var(--ink); text-decoration: underline; }
+.pol--standalone .wrap > .sec-top { right: max(16px, env(safe-area-inset-right, 0px)); }
+/* phones: more room above the heading, so "↑ Top" does not sit on it */
+@container pol (max-width: 760px) { .pol :is(.block, .foot):has(> .sec-top) { padding-top: 3.25rem; } }
+.pol .error { padding: 1rem 1.25rem; border-radius: var(--radius); border: 1px solid var(--red); }
+
+/* Hero: two figures side by side */
+.pol .hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+.pol .hero__switch { grid-column: 1 / -1; display: grid; gap: 0.4rem; min-width: 0; }
+.pol .hero__pov { font-family: var(--font-support); font-size: 0.8125rem; color: var(--muted); }
+.pol .hero__item { display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+.pol .hero__label { font-family: var(--font-support); font-size: 0.875rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.pol .hero__figure { font-family: var(--font-body); font-weight: 500; font-size: clamp(3.25rem, 10vw, 6.5rem); line-height: 0.9; letter-spacing: -0.03em; }
+.pol .hero__figure small { font-size: 0.45em; letter-spacing: 0; margin-left: 0.04em; }
+.pol .hero__text { font-size: var(--step-1); line-height: 1.45; max-width: 28rem; }
+/* tooltip table: region next to its country */
+.pol .tooltip { max-width: min(20rem, calc(100% - 8px)); }
+.pol .tt__tab { border-collapse: collapse; width: 100%; font-family: var(--font-support); font-size: 0.8125rem; }
+.pol .tt__tab th, .pol .tt__tab td { padding: 0.12rem 0 0.12rem 0.9rem; border: 0; text-align: right; font-weight: 400; position: static; background: none; white-space: nowrap; }
+.pol .tt__tab th:first-child { padding-left: 0; text-align: left; color: var(--muted); white-space: normal; }
+.pol .tt__tab thead th { font-size: 0.75rem; color: var(--muted); padding-bottom: 0.25rem; max-width: 7rem; overflow: hidden; text-overflow: ellipsis; }
+.pol .tt__tab td { font-variant-numeric: tabular-nums; }
+.pol .tt__tab td + td { color: var(--muted); }
+.pol .tt__tab .tt__sub th, .pol .tt__tab .tt__sub td { font-size: 0.75rem; color: var(--muted); }
+.pol .tt__note { margin-top: 0.45rem; font-family: var(--font-support); font-size: 0.75rem; color: var(--muted); }
+@container pol (max-width: 760px) {
+  .pol .masthead { grid-template-columns: minmax(0, 1fr); }
+  .pol .block, .pol .foot { grid-template-columns: minmax(0, 1fr); }
+  .pol .seg button { padding: 0 0.6rem; }
+}
+@container pol (max-width: 520px) {
+  .pol .hero { grid-template-columns: minmax(0, 1fr); }
+}
+/* the wide region table scrolls inside its frame instead of widening the column */
+.pol .block__body > * { min-width: 0; }
+/* ---------- This page ---------- */
+/* Party colours: one per party, chosen to stay apart in both themes (contrast against --paper at least 3). They are
+   never the only cue: every line carries its name, "Others" is dashed. Written three times, as theme.css is. */
+.pol {
+  --pol-cdu_csu: #3E4349; --pol-spd: #D94B30; --pol-gruene: #248058; --pol-fdp: #AA8405; --pol-linke: #B7337C;
+  --pol-afd: #4A7194; --pol-fw: #D88022; --pol-bsw: #7756A6; --pol-piraten: #2F8C99; --pol-others: #818A94;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pol {
+    --pol-cdu_csu: #E0E3E7; --pol-spd: #E45B35; --pol-gruene: #61C58D; --pol-fdp: #D9BA3D; --pol-linke: #F07BB0;
+    --pol-afd: #85B0D0; --pol-fw: #F4A257; --pol-bsw: #BA98ED; --pol-piraten: #6CC6D2; --pol-others: #A0A9B2;
+  }
+}
+:root[data-theme="dark"] .pol {
+  --pol-cdu_csu: #E0E3E7; --pol-spd: #E45B35; --pol-gruene: #61C58D; --pol-fdp: #D9BA3D; --pol-linke: #F07BB0;
+  --pol-afd: #85B0D0; --pol-fw: #F4A257; --pol-bsw: #BA98ED; --pol-piraten: #6CC6D2; --pol-others: #A0A9B2;
+}
+.pol .pol-s-cdu_csu { stroke: var(--pol-cdu_csu); } .pol .pol-f-cdu_csu { fill: var(--pol-cdu_csu); } .pol .pol-b-cdu_csu { background-color: var(--pol-cdu_csu); color: var(--pol-cdu_csu); }
+.pol .pol-s-spd { stroke: var(--pol-spd); } .pol .pol-f-spd { fill: var(--pol-spd); } .pol .pol-b-spd { background-color: var(--pol-spd); color: var(--pol-spd); }
+.pol .pol-s-gruene { stroke: var(--pol-gruene); } .pol .pol-f-gruene { fill: var(--pol-gruene); } .pol .pol-b-gruene { background-color: var(--pol-gruene); color: var(--pol-gruene); }
+.pol .pol-s-fdp { stroke: var(--pol-fdp); } .pol .pol-f-fdp { fill: var(--pol-fdp); } .pol .pol-b-fdp { background-color: var(--pol-fdp); color: var(--pol-fdp); }
+.pol .pol-s-linke { stroke: var(--pol-linke); } .pol .pol-f-linke { fill: var(--pol-linke); } .pol .pol-b-linke { background-color: var(--pol-linke); color: var(--pol-linke); }
+.pol .pol-s-afd { stroke: var(--pol-afd); } .pol .pol-f-afd { fill: var(--pol-afd); } .pol .pol-b-afd { background-color: var(--pol-afd); color: var(--pol-afd); }
+.pol .pol-s-fw { stroke: var(--pol-fw); } .pol .pol-f-fw { fill: var(--pol-fw); } .pol .pol-b-fw { background-color: var(--pol-fw); color: var(--pol-fw); }
+.pol .pol-s-bsw { stroke: var(--pol-bsw); } .pol .pol-f-bsw { fill: var(--pol-bsw); } .pol .pol-b-bsw { background-color: var(--pol-bsw); color: var(--pol-bsw); }
+.pol .pol-s-piraten { stroke: var(--pol-piraten); } .pol .pol-f-piraten { fill: var(--pol-piraten); } .pol .pol-b-piraten { background-color: var(--pol-piraten); color: var(--pol-piraten); }
+.pol .pol-s-others { stroke: var(--pol-others); } .pol .pol-f-others { fill: var(--pol-others); } .pol .pol-b-others { background-color: var(--pol-others); color: var(--pol-others); }
+/* swatches: a short piece of the party's line; dashed for Others */
+.pol .pol-sw { display: inline-block; width: 14px; height: 4px; flex: none; margin-right: 0.5rem; vertical-align: middle; }
+.pol .pol-sw--dash { background-image: linear-gradient(to right, var(--paper) 0 0); background-size: 3px 100%; background-position: 5.5px 0; background-repeat: no-repeat; }
+
+/* ---------- Introduction ---------- */
+.pol .pol-intro .block__rail p { color: var(--ink); font-size: var(--step-1); line-height: 1.45; }
+.pol .pol-intro .block__rail .pol-answer { padding-left: 1.25rem; border-left: 3px solid var(--yellow); }
+.pol .pol-intro .block__rail .pol-answer b { font-weight: 500; }
+/* a question's heading stop: the question mark, its point drawn as the red dot (see QDOT in pol.js) */
+.pol .title-q { display: inline-block; width: 0.556em; height: 0.75em; vertical-align: baseline; overflow: visible; }
+.pol .title-q text { fill: currentColor; font: inherit; }
+.pol .title-q circle { fill: var(--red); }
+.pol .chart text.pol-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.pol .pol-prose { gap: 0.875rem; max-width: 44rem; }
+.pol .pol-prose h3 { font-size: var(--step-1); margin-top: 1rem; }
+.pol .pol-prose h3:first-child { margin-top: 0; }
+.pol .pol-prose b { font-weight: 500; }
+.pol .pol-prose blockquote { font-size: var(--step-1); }
+.pol .pol-example { max-height: none; margin-top: 0; }
+.pol tbody th { position: static; font-family: var(--font-body); font-size: inherit; font-weight: 400; white-space: nowrap; }
+.pol .tablewrap:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ---------- The controls of the three charts ---------- */
+.pol .pol-controls { display: grid; gap: 0.75rem; padding-block: 1.5rem 0.25rem; }
+.pol .pol-parties { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pol .pol-parties button {
+  font: inherit; font-family: var(--font-support); font-size: 0.875rem; line-height: 1.2; color: var(--muted); background: transparent;
+  border: 1px solid var(--rule); border-radius: 0; margin: 0; min-height: 44px; padding: 0 0.75rem; display: inline-flex; align-items: center;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.pol .pol-parties button:hover { color: var(--ink); border-color: var(--muted); }
+.pol .pol-parties button[aria-pressed="true"] { color: var(--ink); font-weight: 500; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+.pol .pol-parties button:focus-visible, .pol .pol-reset:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.pol .pol-controls__foot { display: flex; gap: 1rem; align-items: start; justify-content: space-between; }
+.pol .pol-controls__foot .note { max-width: 44rem; }
+.pol .pol-reset { font: inherit; font-family: var(--font-support); font-size: 0.875rem; color: var(--link); background: transparent; border: 0;
+  border-radius: 0; margin: 0; padding: 0; min-height: 44px; min-width: 44px; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; flex: none; }
+.pol .pol-reset:disabled { color: var(--muted); text-decoration: none; cursor: default; opacity: 0.6; }
+.pol .pol-pinned { color: var(--ink); }
+.pol .pol-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pol .pol-finding { color: var(--ink) !important; }
+
+/* ---------- Charts ---------- */
+.pol .pol-chart svg:focus { outline: none; }
+.pol .pol-chart svg:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.pol .pol-line { fill: none; stroke-width: 1.8px; stroke-linejoin: round; stroke-linecap: round; }
+.pol .pol-line--others { stroke-dasharray: 4 3; stroke-linecap: butt; }
+.pol .pol-thin { stroke-width: 1px; stroke-opacity: 0.4; }
+.pol .pol-series.is-dim { opacity: 0.13; }
+.pol .pol-dot { stroke: var(--paper); stroke-width: 1px; }
+.pol .chart .grid line.pol-zero { stroke: var(--ink); stroke-opacity: 0.75; }
+.pol .chart .grid text.pol-zero-label { fill: var(--ink); font-weight: 500; }
+.pol .pol-election { stroke: var(--muted); stroke-width: 1px; stroke-opacity: 0.5; shape-rendering: crispEdges; }
+.pol .pol-mode { stroke: var(--muted); stroke-width: 1px; stroke-dasharray: 3 3; shape-rendering: crispEdges; }
+.pol .chart text.pol-election-label { font-size: 10.5px; }
+.pol .pol-leader { fill: none; stroke-width: 1px; stroke-opacity: 0.6; }
+.pol .chart .pol-labels text { fill: var(--ink); font-size: 12px; }
+.pol .chart .pol-labels .pol-labels__v { fill: var(--muted); }
+.pol .chart .pol-labels .pol-labels__in { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.pol .pol-cursor line, .pol .pol-focus { stroke: var(--ink); stroke-width: 1px; stroke-opacity: 0.55; shape-rendering: crispEdges; pointer-events: none; }
+.pol .pol-cursor.is-pinned line { stroke-opacity: 1; stroke-width: 1.5px; }
+.pol .pol-cursor circle { stroke: var(--paper); stroke-width: 1.5px; pointer-events: none; }
+.pol .pol-chart .overlay { cursor: crosshair; }
+/* a tooltip never lets a row run past its frame: labels may wrap, the box grows to its limit */
+.pol .tt__rows div { min-width: 0; }
+.pol .tt__rows dt { min-width: 0; flex: 1 1 auto; }
+.pol .tt__rows dd { flex: none; }
+.pol .tooltip { overflow-wrap: anywhere; }
+.pol .pol-tt th:first-child { white-space: nowrap; color: var(--ink); }
+.pol .pol-tt td + td { color: var(--ink); }
+.pol .tooltip:has(.pol-tt) { max-width: min(24rem, calc(100% - 8px)); }
+.pol .pol-band { opacity: 0.22; }
+.pol .pol-obs { opacity: 0.5; }
+.pol .pol-median { stroke: var(--ink); stroke-width: 2px; }
+.pol .pol-node { stroke: var(--paper); stroke-width: 1.5px; }
+.pol .chart text.pol-tick, .pol .pol-panel text { font-family: var(--font-support); font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.pol .pol-panelgrid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+.pol .pol-panel { min-width: 0; position: relative; }
+.pol .pol-panel svg { display: block; overflow: visible; }
+.pol .pol-panel .grid line { stroke: var(--rule); stroke-width: 1; shape-rendering: crispEdges; }
+.pol .pol-panel .grid line.pol-zero { stroke: var(--ink); stroke-opacity: 0.75; }
+.pol .pol-panel__title { font-family: var(--font-support); font-size: 0.875rem; color: var(--ink); margin-bottom: 0.35rem; }
+@container pol (max-width: 900px) { .pol .pol-panelgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container pol (max-width: 420px) { .pol .pol-panelgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* keys */
+.pol .pol-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-family: var(--font-support); font-size: 0.875rem; color: var(--muted); }
+.pol .pol-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.pol .pol-keybox { display: inline-block; width: 14px; height: 10px; background: var(--ink); }
+.pol .pol-keybox--lo { opacity: 0.4; }
+.pol .pol-keybox--eq { background: var(--rule); }
+.pol .pol-keydot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: var(--ink); }
+.pol .pol-keydot--m { background: var(--paper); }
+
+/* how often: a bar per party, lower | same | higher */
+.pol .pol-often { max-height: none; }
+.pol .pol-barcell { min-width: 5.5rem; width: 22%; vertical-align: middle; }
+.pol .pol-often th, .pol .pol-often td { padding-inline: 0.5rem; }
+.pol .pol-bar { display: flex; height: 12px; width: 100%; gap: 1px; }
+.pol .pol-bar i { display: block; height: 100%; min-width: 0; }
+.pol .pol-bar__lo { opacity: 0.4; }
+.pol .pol-bar__eq { background: var(--rule); }
+
+/* closer to the result: hollow = voting intention, filled = projection */
+.pol .pol-rrow__link { stroke: var(--muted); stroke-width: 2px; }
+.pol .pol-rrow__m { fill: var(--paper); stroke: var(--ink); stroke-width: 2px; }
+.pol .pol-rrow__p { fill: var(--ink); stroke: var(--paper); stroke-width: 1px; }
+.pol .chart text.pol-rrow__y { fill: var(--ink); font-size: 13px; }
+.pol .chart .is-all text.pol-rrow__y { font-weight: 500; }
+.pol .pol-rrow__rule { stroke: var(--rule); shape-rendering: crispEdges; }
+.pol .pol-download { font-family: var(--font-support); font-size: 0.9375rem; display: grid; gap: 0.25rem; }
+@container pol (max-width: 760px) {
+  .pol .pol-controls__foot { flex-direction: column; gap: 0.25rem; }
+}
+@media (forced-colors: active) {
+  .pol .pol-parties button[aria-pressed="true"] { border-width: 3px; }
+  .pol .pol-sw, .pol .pol-bar i, .pol .pol-keybox { forced-color-adjust: none; }
+}
+.pol .tooltip .tt__meta + .tt__rows, .pol .tooltip .tt__meta + .tt__tab { margin-top: 0.4rem; }
+/* towards the result: voting intention (open dots, muted line) and the projection (filled dots, ink line) */
+.pol .pol-cline--m { stroke: var(--muted); stroke-width: 1.5px; }
+.pol .pol-cline--p { stroke: var(--ink); stroke-width: 2px; }
+.pol .pol-panel.is-mean .pol-panel__title { font-weight: 500; }

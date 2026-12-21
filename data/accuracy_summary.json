@@ -1,0 +1,22 @@
+[
+	{"s":"comparable","y":0,"v":"main","main":true,"days":null,"n":40,"el":7,"elp":7,"me":2.3673,"pe":1.3855,"gain":0.9818,"pc":21,"mc":11,"eq":8,"ks":null},
+	{"s":"comparable","y":0,"v":"with_revised","main":false,"days":null,"n":40,"el":7,"elp":7,"me":2.3716,"pe":1.3859,"gain":0.9857,"pc":21,"mc":11,"eq":8,"ks":null},
+	{"s":"comparable","y":2002,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":2.4343,"pe":1.037,"gain":1.3974,"pc":4,"mc":1,"eq":0,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"comparable","y":2005,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":3.0477,"pe":2.1465,"gain":0.9012,"pc":3,"mc":1,"eq":1,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"comparable","y":2009,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":1.8648,"pe":1.4648,"gain":0.4,"pc":2,"mc":1,"eq":2,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"comparable","y":2013,"v":"final","main":true,"days":9,"n":6,"el":1,"elp":1,"me":1.3007,"pe":1.1484,"gain":0.1523,"pc":2,"mc":2,"eq":2,"ks":"cdu_csu spd gruene fdp linke afd"},
+	{"s":"comparable","y":2017,"v":"final","main":true,"days":9,"n":6,"el":1,"elp":1,"me":2.6049,"pe":1.6876,"gain":0.9174,"pc":2,"mc":2,"eq":2,"ks":"cdu_csu spd gruene fdp linke afd"},
+	{"s":"comparable","y":2021,"v":"original","main":true,"days":9,"n":6,"el":1,"elp":1,"me":2.9136,"pe":1.0465,"gain":1.8671,"pc":4,"mc":1,"eq":1,"ks":"cdu_csu spd gruene fdp linke afd"},
+	{"s":"comparable","y":2021,"v":"revised","main":false,"days":9,"n":6,"el":1,"elp":1,"me":2.9435,"pe":1.0498,"gain":1.8938,"pc":4,"mc":1,"eq":1,"ks":"cdu_csu spd gruene fdp linke afd"},
+	{"s":"comparable","y":2025,"v":"final","main":true,"days":9,"n":7,"el":1,"elp":1,"me":2.4051,"pe":1.1676,"gain":1.2375,"pc":4,"mc":3,"eq":0,"ks":"cdu_csu spd gruene fdp linke afd bsw"},
+	{"s":"consistent","y":0,"v":"main","main":true,"days":null,"n":35,"el":7,"elp":7,"me":2.1994,"pe":1.3979,"gain":0.8014,"pc":18,"mc":10,"eq":7,"ks":null},
+	{"s":"consistent","y":0,"v":"with_revised","main":false,"days":null,"n":35,"el":7,"elp":7,"me":2.2033,"pe":1.3997,"gain":0.8035,"pc":18,"mc":10,"eq":7,"ks":null},
+	{"s":"consistent","y":2002,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":2.4343,"pe":1.037,"gain":1.3974,"pc":4,"mc":1,"eq":0,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2005,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":3.0477,"pe":2.1465,"gain":0.9012,"pc":3,"mc":1,"eq":1,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2009,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":1.8648,"pe":1.4648,"gain":0.4,"pc":2,"mc":1,"eq":2,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2013,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":1.42,"pe":1.2372,"gain":0.1828,"pc":2,"mc":2,"eq":1,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2017,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":1.9985,"pe":1.4977,"gain":0.5008,"pc":1,"mc":2,"eq":2,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2021,"v":"original","main":true,"days":9,"n":5,"el":1,"elp":1,"me":2.6275,"pe":1.1246,"gain":1.5029,"pc":3,"mc":1,"eq":1,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2021,"v":"revised","main":false,"days":9,"n":5,"el":1,"elp":1,"me":2.6548,"pe":1.1372,"gain":1.5175,"pc":3,"mc":1,"eq":1,"ks":"cdu_csu spd gruene fdp linke"},
+	{"s":"consistent","y":2025,"v":"final","main":true,"days":9,"n":5,"el":1,"elp":1,"me":2.0026,"pe":1.2778,"gain":0.7249,"pc":3,"mc":2,"eq":0,"ks":"cdu_csu spd gruene fdp linke"}
+]
