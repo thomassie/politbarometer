@@ -326,6 +326,11 @@
 .pol .pol-line--others { stroke-dasharray: 4 3; stroke-linecap: butt; }
 .pol .pol-thin { stroke-width: 1px; stroke-opacity: 0.4; }
 .pol .pol-series.is-dim { opacity: 0.13; }
+/* "Smoothed": the published figures stay as thin lines under the trend */
+.pol .pol-series.is-under .pol-line:not(.pol-trend) { stroke-width: 1px; opacity: 0.32; }
+.pol .pol-series.is-under .pol-dot:not(.pol-end) { opacity: 0.4; }
+.pol .pol-trend { stroke-width: 2.4px; }
+.pol .pol-trend-halo { stroke: var(--paper); stroke-width: 5px; }
 .pol .pol-dot { stroke: var(--paper); stroke-width: 1px; }
 .pol .chart .grid line.pol-zero { stroke: var(--ink); stroke-opacity: 0.75; }
 .pol .chart .grid text.pol-zero-label { fill: var(--ink); font-weight: 500; }

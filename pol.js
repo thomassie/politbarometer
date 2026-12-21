@@ -35,47 +35,50 @@
     return `<svg class="title-q" role="img" aria-label="?" focusable="false"><clipPath id="${id}"><rect x="-0.2em" y="-0.6em" width="1.2em" height="1.21em"/></clipPath><text x="0" y="0.75em" clip-path="url(#${id})">?</text><circle cx="0.271em" cy="0.69em" r="0.06em"/></svg>`;
   };
   const FGW = 'https://www.forschungsgruppe.de/';
-  const WR = 'https://www.wahlrecht.de/umfragen/';
+  const FGW_FILES = FGW + 'Umfragen/Politbarometer/Langzeitentwicklung_-_Themen_im_Ueberblick/Politik_I/';
+  const FGW_ARCHIVE = FGW + 'Umfragen/Politbarometer/Archiv/';
+  const CITE = 'Forschungsgruppe Wahlen: Politbarometer';
   root.innerHTML = `
 <div class="masthead wrap"${root.dataset.header === 'false' ? ' hidden' : ''}>
   <div class="masthead__text">
     <p class="eyebrow">Europe&rsquo;s Divides</p>
     <h1>What changes between the poll and the projection${QDOT()}</h1>
-    <p class="lede">One German election poll, two sets of party shares: what people told the pollsters, and what the pollsters expect them to do. Every <i>Politbarometer</i> since 2002.</p>
+    <p class="lede">One German election poll, two sets of party shares: what people told the pollsters, and what the pollsters expect them to do. Every <i>Politbarometer</i> since 2004.</p>
   </div>
 </div>
 <div class="wrap">
   <section class="block pol-intro" aria-labelledby="pol-h-intro">
     <div class="block__rail">
       <h2 id="pol-h-intro">How can one poll put two different parties in the lead${QDOT()}</h2>
-      <p>In the German <i>Politbarometer</i> published on 10 December 2026, the Greens led the AfD by five percentage points on voting intention. In the projection, the AfD led the Greens by twelve. Both rankings came from the same survey.</p>
+      <p>In the German <i>Politbarometer</i> published on 10 December 2026, Grüne led the AfD by five percentage points on voting intention. In the projection, the AfD led Grüne by twelve. Both rankings came from the same survey.</p>
       <p class="pol-answer"><b>Voting intention is closer to what people told the pollsters.</b> The projection goes one step further. It estimates how people would vote if an election were held that Sunday.</p>
     </div>
     <div class="block__body pol-prose">
       <h3>What do people say?</h3>
-      <p>For a typical <i>Politbarometer</i>, Forschungsgruppe Wahlen interviews around 1,250 people eligible to vote in Germany. One question, known as the <i lang="de">Sonntagsfrage</i>, asks them to imagine an election just a few days away.</p>
+      <p><i>Politbarometer</i> is the name of a programme of the German public broadcaster ZDF. The surveys behind it are conducted for ZDF by Forschungsgruppe Wahlen (FGW), a research institute in Mannheim. For a typical <i>Politbarometer</i>, FGW interviews around 1,250 people eligible to vote in Germany. One question, known as the <i lang="de">Sonntagsfrage</i>, asks them to imagine an election just a few days away.</p>
       <blockquote>If a federal election were held next Sunday, which party would you vote for?</blockquote>
       <h3>How do those answers become a measure of voting intention?</h3>
       <p>Imagine that younger voters make up a smaller share of the people interviewed than they do of the electorate. If every answer counted equally, younger voters would have too little influence on the result. Giving their answers a little more weight helps correct that imbalance.</p>
-      <p>FGW takes account of how likely people were to be selected and how the sample compares with the electorate in terms of age, sex and education. The weighted answers to the Sunday question give us <b>voting intention</b>. FGW calls this <i lang="de">politische Stimmung</i>, or political sentiment. It is already a weighted result, so it can differ from a simple count of the answers.</p>
+      <p>FGW takes account of how likely people were to be selected and how the sample compares with the electorate in terms of age, sex and education. The weighted answers to the Sunday question give <b>voting intention</b>. FGW calls this <i lang="de">politische Stimmung</i>, or political sentiment. It is already a weighted result, so it can differ from a simple count of the answers.</p>
       <h3>How does FGW arrive at the projection?</h3>
       <p>A voter might name one party today, feel a long-standing attachment to another and be considering a tactical vote. FGW asks further questions in the same survey about party ties, political beliefs and tactical considerations. Its model uses that information alongside voting intention to estimate each party&rsquo;s share of the vote. FGW calls this the <b>projection</b> (<i lang="de">Projektion</i>).</p>
       <p>The projection describes a hypothetical election at the time of the poll. The next scheduled election could still be years away.</p>
       <h3>What changed in the December poll?</h3>
       <div class="tablewrap pol-example" id="pol-example" tabindex="0" role="group" aria-label="The Politbarometer of 10 December 2026, party by party"></div>
       <p id="pol-example-text"></p>
-      <p>Which measure came closer to the way people eventually voted? To find out, we compare both figures from the same pre-election poll with the official result.</p>
-      <p class="note">Sources: FGW&rsquo;s <a href="${FGW}FAQ/">explanation of the two measures</a> and <a href="${FGW}Rund_um_die_Meinungsforschung/Methodik_Politbarometer/">survey methodology</a>. The <a href="${WR}politbarometer/stimmung.htm">voting intention</a> and <a href="${WR}politbarometer.htm">projection</a> figures come from <i>Forschungsgruppe Wahlen: Politbarometer</i>, 10 December 2026, via Wahlrecht.de.</p>
+      <p>Which measure came closer to the way people eventually voted? To find out, I compare both figures from the same pre-election poll with the official result.</p>
+      <p class="note">Sources: FGW&rsquo;s <a href="${FGW}FAQ/">explanation of the two measures</a> and <a href="${FGW}Rund_um_die_Meinungsforschung/Methodik_Politbarometer/">survey methodology</a>. The <a href="${FGW_FILES}2_Stimmung.xlsx">voting intention</a> and <a href="${FGW_FILES}1_Projektion.xlsx">projection</a> figures: <i>Forschungsgruppe Wahlen: Politbarometer</i>, <span id="pol-example-src">published 10 December 2026</span>.</p>
     </div>
   </section>
 
   <div class="pol-controls" id="pol-controls">
     <div class="filters">
       <div class="seg" id="pol-period" role="group" aria-label="Period"></div>
+      <div class="seg" id="pol-lines" role="group" aria-label="Lines"></div>
     </div>
     <div class="pol-parties" id="pol-parties" role="group" aria-label="Parties"></div>
     <div class="pol-controls__foot">
-      <p class="note" id="pol-hint">Choose one or more parties. Move over a chart to compare the three figures of one poll; click or tap to keep a poll, use the arrow keys to move between polls and Escape to let go. Vertical lines mark federal elections, with the year above.</p>
+      <p class="note" id="pol-hint">Choose one or more parties. Move over a chart to compare the three figures of one poll; click or tap to keep a poll, use the arrow keys to move between polls and Escape to let go. Vertical lines mark federal elections, with the year above. &ldquo;Smoothed&rdquo; draws a trend on top of the published figures.</p>
       <button type="button" class="pol-reset" id="pol-reset">Reset</button>
     </div>
     <p class="note pol-pinned" id="pol-pinned" hidden></p>
@@ -135,13 +138,13 @@
 
   <section class="block" aria-labelledby="pol-h-since">
     <div class="block__rail">
-      <h2 id="pol-h-since">How has the gap changed since 2002${QDOT()}</h2>
-      <p>Every poll is a dot. For each year, the line marks the median gap and the band the middle half of the polls. Vertical lines are federal elections; the dashed line marks the first poll with online interviews.</p>
+      <h2 id="pol-h-since">How has the gap changed since 2004${QDOT()}</h2>
+      <p>Every poll is a dot. For each year, the line marks the median gap and the band the middle half of the polls; &ldquo;Smoothed&rdquo; draws the trend through the polls instead of the yearly medians. Vertical lines are federal elections; the dashed line marks the first poll with online interviews.</p>
       <p class="pol-finding" id="pol-since-text"></p>
       <p class="note" id="pol-since-note"></p>
     </div>
     <div class="block__body">
-      <div class="filters"><div class="seg" id="pol-since-party" role="group" aria-label="Party"></div></div>
+      <div class="filters"><div class="seg" id="pol-since-party" role="group" aria-label="Party"></div><div class="seg" id="pol-since-lines" role="group" aria-label="Lines"></div></div>
       <div class="chart" id="pol-since"></div>
       <details class="tableview"><summary>Table: by electoral period and by survey mode</summary><div class="tablewrap" id="pol-since-table" tabindex="0" role="group" aria-label="The gap by electoral period and by survey mode"></div></details>
     </div>
@@ -152,7 +155,7 @@
       <h2 id="pol-h-near">Does the gap narrow as election day approaches${QDOT()}</h2>
       <p>Each poll is assigned to the next federal election that actually took place, by the number of days between publication and election day. The polls of one election are averaged first; then every election counts once. Thin lines are single elections.</p>
       <p class="pol-finding" id="pol-near-text"></p>
-      <p class="note">This looks back with hindsight: voters and pollsters may not have known the election date at the time, least of all before the early elections of 2005 and 2025. The cycle that ended in 2002 starts part-way through, in January 2002. Polls since the 2025 election are not included until the next election has taken place.</p>
+      <p class="note">This looks back with hindsight: voters and pollsters may not have known the election date at the time, least of all before the early elections of 2005 and 2025. The cycle that ended in 2005 starts part-way through, in January 2004. Polls since the 2025 election are not included until the next election has taken place.</p>
     </div>
     <div class="block__body">
       <div class="filters">
@@ -167,7 +170,7 @@
   <section class="block" aria-labelledby="pol-h-result">
     <div class="block__rail">
       <h2 id="pol-h-result">Which measure came closer to the election result${QDOT()}</h2>
-      <p>For each federal election since 2002: the last poll with both figures, and how far each was from the official result on average across the parties. A shorter distance is closer.</p>
+      <p>For each federal election since 2005: the last poll with both figures, and how far each was from the official result on average across the parties. A shorter distance is closer.</p>
       <p class="pol-finding" id="pol-result-text"></p>
       <p class="note" id="pol-result-note"></p>
     </div>
@@ -321,7 +324,7 @@
 
   // section links at the top and "↑ Top" in each later section
   sectionLinks({ id: 'pol-nav', place: (nav) => root.querySelector('.pol-intro').before(nav), noTop: ['pol-h-intro'],
-    items: [['pol-h-intro', 'Two figures, one poll'], ['pol-h-proj', 'Projection'], ['pol-h-mood', 'Voting intention'], ['pol-h-gap', 'The gap'], ['pol-h-often', 'How often'], ['pol-h-since', 'Since 2002'], ['pol-h-near', 'Before an election'], ['pol-h-result', 'Closer to the result'], ['pol-h-conv', 'Towards the result'], ['pol-h-how', 'Method and sources']] });
+    items: [['pol-h-intro', 'Two figures, one poll'], ['pol-h-proj', 'Projection'], ['pol-h-mood', 'Voting intention'], ['pol-h-gap', 'The gap'], ['pol-h-often', 'How often'], ['pol-h-since', 'Since 2004'], ['pol-h-near', 'Before an election'], ['pol-h-result', 'Closer to the result'], ['pol-h-conv', 'Towards the result'], ['pol-h-how', 'Method and sources']] });
 
   // ---------- helpers ----------
   const $ = (sel) => root.querySelector(sel.replace(/#([\w-]+)/g, '#pol-$1'));
@@ -343,12 +346,15 @@
   const times = (n, of) => (n === of ? (n === 1 ? 'the only poll' : `all ${num(n)} polls`) : `${num(n)} of ${num(of)} polls`);
   const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
   // names inside a sentence, and short names where room is tight
-  const THE = { cdu_csu: 'the CDU/CSU', spd: 'the SPD', gruene: 'the Greens', fdp: 'the FDP', linke: 'the Left', afd: 'the AfD', fw: 'the Free Voters', bsw: 'the BSW', piraten: 'the Pirates', others: 'the other parties' };
-  const SHORT = { cdu_csu: 'CDU/CSU', spd: 'SPD', gruene: 'Greens', fdp: 'FDP', linke: 'Left', afd: 'AfD', fw: 'FW', bsw: 'BSW', piraten: 'Pirates', others: 'Others' };
-  const ITS = (k) => (['gruene', 'fw', 'piraten', 'others'].includes(k) ? 'their' : 'its');
+  const THE = { cdu_csu: 'the CDU/CSU', spd: 'the SPD', gruene: 'Grüne', fdp: 'the FDP', linke: 'Die Linke', afd: 'the AfD', fw: 'Freie Wähler', bsw: 'the BSW', piraten: 'Piraten' };
+  const SHORT = { cdu_csu: 'CDU/CSU', spd: 'SPD', gruene: 'Grüne', fdp: 'FDP', linke: 'Linke', afd: 'AfD', fw: 'FW', bsw: 'BSW', piraten: 'Piraten' };
+  const ITS = (k) => (['gruene', 'fw', 'piraten'].includes(k) ? 'their' : 'its');
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  const MISSING = { dash: 'not listed separately', question_mark: 'listed as “?”', empty: 'empty in the source', no_cell: 'not in the table', no_column: 'not in the table', no_release: 'no voting intention published' };
-  const sw = (k) => `<i class="pol-sw pol-b-${k}${k === 'others' ? ' pol-sw--dash' : ''}"></i>`;
+  const MISSING = { empty: 'no figure in FGW’s file', no_release: 'no voting intention published', no_cell: 'not in FGW’s file', no_column: 'not in FGW’s file' };
+  // FGW asks for its name with the survey period; where FGW's archive has no release for a poll, the publication date
+  const period = (w) => (w.f0 && w.f1 ? `survey of ${dLong(parseD(w.f0)).replace(w.f0.slice(0, 7) === w.f1.slice(0, 7) ? / \S+ \d{4}$/ : w.f0.slice(0, 4) === w.f1.slice(0, 4) ? / \d{4}$/ : /$^/, '')} to ${day(w.f1)}` : `published ${day(w.d)}`);
+  const periodS = (w) => (w.f0 && w.f1 ? `${dShort(parseD(w.f0)).replace(w.f0.slice(0, 7) === w.f1.slice(0, 7) ? / \S+ \d{4}$/ : w.f0.slice(0, 4) === w.f1.slice(0, 4) ? / \d{4}$/ : /$^/, '')}–${dayS(w.f1)}` : '');
+  const sw = (k) => `<i class="pol-sw pol-b-${k}"></i>`;
 
   async function getJSON(path) {
     const r = await fetch(BASE + path + '?m=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' });
@@ -389,8 +395,8 @@
   }
 
   const state = { period: 'default', parties: new Set(), cursor: null, pin: null, tipIn: null,
-    oftenScope: 'all', oftenWeight: 'poll', sinceParty: 'afd', nearMeasure: 'size', nearVariant: 'all', resultSet: 'comparable', resultVersion: 'main', convParty: 'all', convVariant: 'all' };
-  const LISTENERS = { period: [], oftenScope: [], oftenWeight: [], sinceParty: [], nearMeasure: [], nearVariant: [], resultSet: [], resultVersion: [], convParty: [], convVariant: [] };
+    oftenScope: 'all', oftenWeight: 'poll', sinceParty: 'afd', nearMeasure: 'size', nearVariant: 'all', resultSet: 'comparable', resultVersion: 'main', convParty: 'all', convVariant: 'all', lines: 'raw' };
+  const LISTENERS = { period: [], oftenScope: [], oftenWeight: [], sinceParty: [], nearMeasure: [], nearVariant: [], resultSet: [], resultVersion: [], convParty: [], convVariant: [], lines: [] };
   function fillSeg(el, items, key) {
     el.innerHTML = '';
     items.forEach(([v, label]) => {
@@ -427,14 +433,49 @@
     });
     const elections = events.filter((e) => e.k === 'federal_election').map((e) => ({ ...e, t: parseD(e.d) }));
     D = { parties, P, waves, byDate, events, elections, modeChange: meta[0].mode_change, stats, countdown, countdownEl, acc, accSum, late, dist, distEl, meta: meta[0] };
+    smoothAll();
   }
   const val = (w, k, key) => { const r = w.v[k]; return r ? r[key] : null; };
+
+  // LOESS: for each poll a straight line through the SMOOTH_K nearest polls of the same party (tricube weights), read off at
+  // the poll's date. Fitted per stretch of polls at most SMOOTH_BREAK days apart; the published figures are never changed.
+  const SMOOTH_K = 21, SMOOTH_MIN = 8, SMOOTH_BREAK = 120;
+  function loess(ts, vs) {
+    const n = ts.length, k = Math.min(SMOOTH_K, n);
+    return ts.map((t0) => {
+      const dist = ts.map((t) => Math.abs(t - t0)), h = [...dist].sort((a, b) => a - b)[k - 1] || 1;
+      let sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        const u = dist[i] / h;
+        if (u >= 1 && dist[i] > 0) continue;
+        const wgt = u >= 1 ? 1e-9 : (1 - u ** 3) ** 3, dx = (ts[i] - t0) / 864e5;
+        sw += wgt; sx += wgt * dx; sy += wgt * vs[i]; sxx += wgt * dx * dx; sxy += wgt * dx * vs[i];
+      }
+      const den = sw * sxx - sx * sx;
+      return Math.abs(den) < 1e-9 ? sy / sw : (sxx * sy - sx * sxy) / den;
+    });
+  }
+  function smoothAll() {
+    D.parties.forEach(({ k }) => ['p', 'm', 'g'].forEach((key) => {
+      let run = [];
+      const flush = () => {
+        if (run.length >= SMOOTH_MIN) loess(run.map((w) => +w.t), run.map((w) => w.v[k][key])).forEach((s, i) => { run[i].v[k]['s' + key] = s; });
+        run = [];
+      };
+      D.waves.forEach((w) => {
+        if (!w.v[k] || w.v[k][key] == null) return;
+        if (run.length && (w.t - run[run.length - 1].t) / 864e5 > SMOOTH_BREAK) flush();
+        run.push(w);
+      });
+      flush();
+    }));
+  }
 
   // the periods offered: the default, the whole series, each electoral period
   function periods() {
     const eps = [...new Set(D.waves.map((w) => w.ep))];
-    const label = (ep) => (ep.startsWith('1998') ? '2002' : ep.endsWith('–') ? `Since ${ep.slice(0, 4)}` : ep);
-    return [['default', `Since ${d3.timeFormat('%b %Y')(parseD(D.meta.default_from))}`], ['all', 'Since 2002'], ...eps.map((ep) => [ep, label(ep)])];
+    const label = (ep) => (ep.startsWith('2002') ? '2004–2005' : ep.endsWith('–') ? `Since ${ep.slice(0, 4)}` : ep);
+    return [['default', `Since ${d3.timeFormat('%b %Y')(parseD(D.meta.default_from))}`], ['all', 'Since 2004'], ...eps.map((ep) => [ep, label(ep)])];
   }
   function rowsOf(period) {
     if (period === 'default') return D.waves.filter((w) => w.d >= D.meta.default_from);
@@ -451,8 +492,9 @@
       ks.map((k) => `<tr><th scope="row">${sw(k)}${esc(D.P[k].n)}</th><td class="num">${pct(w.v[k].m)}</td><td class="num">${pct(w.v[k].p)}</td><td class="num">${pp(w.v[k].g)}</td></tr>`));
     const g = w.v.gruene, a = w.v.afd;
     $('#example-text').innerHTML = g && a && g.g != null && a.g != null
-      ? `For the Greens, subtracting ${pct(g.m)} from ${pct(g.p)} gives a gap of <b>${pp(g.g)} percentage points</b>. For the AfD, ${pct(a.p)} minus ${pct(a.m)} gives <b>${pp(a.g)} percentage points</b>. These are two ways of interpreting the same survey. The figures cannot tell us that individual voters switched parties or how much each factor in the model contributed.`
+      ? `For Grüne, subtracting ${pct(g.m)} from ${pct(g.p)} gives a gap of <b>${pp(g.g)} percentage points</b>. For the AfD, ${pct(a.p)} minus ${pct(a.m)} gives <b>${pp(a.g)} percentage points</b>. These are two ways of interpreting the same survey. The figures do not show that individual voters switched parties, or how much each factor in the model contributed.`
       : '';
+    $('#example-src').textContent = period(w);
   }
 
   // ---------- the three charts ----------
@@ -548,23 +590,32 @@
     // lines: straight segments between consecutive polls that have a figure; a missing figure breaks the line; a figure
     // with none on either side is a dot; the last figure of each party sits on its own date
     const line = d3.line().defined((d) => d.v != null).x((d) => x(d.w.t)).y((d) => y(d.v));
-    const order = [...listed].sort((a, b) => (shown.includes(a) ? 1 : 0) - (shown.includes(b) ? 1 : 0) || (a === 'others' ? -1 : b === 'others' ? 1 : 0));
+    const smooth = state.lines === 'smooth';
+    const trend = d3.line().x((d) => x(d.w.t)).y((d) => y(d.v)).curve(d3.curveMonotoneX);
+    const order = [...listed].sort((a, b) => (shown.includes(a) ? 1 : 0) - (shown.includes(b) ? 1 : 0));
     const ends = [];
     order.forEach((k) => {
       const pts = rows.map((wv) => ({ w: wv, v: val(wv, k, c.key) }));
       if (!pts.some((p) => p.v != null)) return;
       const on = shown.includes(k);
-      const gg = svg.append('g').attr('class', `pol-series${on ? '' : ' is-dim'}`).attr('data-k', k);
-      gg.append('path').attr('class', `pol-line pol-s-${k}${k === 'others' ? ' pol-line--others' : ''}`).attr('d', line(pts));
+      const gg = svg.append('g').attr('class', `pol-series${on ? '' : ' is-dim'}${smooth ? ' is-under' : ''}`).attr('data-k', k);
+      gg.append('path').attr('class', `pol-line pol-s-${k}`).attr('d', line(pts));
+      const tr = smooth ? rows.map((wv) => ({ w: wv, v: val(wv, k, 's' + c.key) })).filter((q) => q.v != null) : [];
+      // the trend: one path per stretch (a new stretch where the party's figures are far apart)
+      const parts = [];
+      tr.forEach((q, i) => { if (!i || (q.w.t - tr[i - 1].w.t) / 864e5 > SMOOTH_BREAK) parts.push([]); parts[parts.length - 1].push(q); });
+      parts.forEach((part) => gg.append('path').attr('class', `pol-line pol-trend pol-s-${k}`).attr('d', trend(part)));
       pts.forEach((p, i) => {
         if (p.v == null) return;
         const alone = (i === 0 || pts[i - 1].v == null) && (i === pts.length - 1 || pts[i + 1].v == null);
         if (alone) gg.append('circle').attr('class', `pol-dot pol-f-${k}`).attr('cx', x(p.w.t)).attr('cy', y(p.v)).attr('r', 2.6);
       });
       const last = [...pts].reverse().find((p) => p.v != null);
+      // with the trend on, the label sits at the end of the trend; the figure beside it stays the published one
+      const tl = tr.length && tr[tr.length - 1].w === last.w ? tr[tr.length - 1].v : last.v;
       if (on) {
-        gg.append('circle').attr('class', `pol-dot pol-end pol-f-${k}`).attr('cx', x(last.w.t)).attr('cy', y(last.v)).attr('r', 3);
-        ends.push({ k, v: last.v, y: y(last.v), x: x(last.w.t), atEnd: last.w === rows[rows.length - 1] });
+        gg.append('circle').attr('class', `pol-dot pol-end pol-f-${k}`).attr('cx', x(last.w.t)).attr('cy', y(tl)).attr('r', 3);
+        ends.push({ k, v: last.v, y: y(tl), x: x(last.w.t), atEnd: last.w === rows[rows.length - 1] });
       }
     });
     // direct labels: at the right edge for series that reach the last poll, beside the last dot for the others
@@ -623,7 +674,7 @@
 
   function readout(w) {
     const ks = VIEW.shown.filter((k) => w.v[k] && (w.v[k].p != null || w.v[k].m != null));
-    const fw = w.f0 && w.f1 ? `, interviews ${dShort(parseD(w.f0)).replace(/ \d{4}$/, '')} to ${dayS(w.f1)}` : '';
+    const fw = w.f0 && w.f1 ? `, interviews ${periodS(w)}` : ' · survey period not in FGW’s archive';
     const rows = ks.map((k) => {
       const r = w.v[k];
       return `<tr><th scope="row">${sw(k)}${esc(SHORT[k])}</th><td>${pct(r.p)}</td><td>${pct(r.m)}</td><td>${pp(r.g)}</td></tr>`;
@@ -631,7 +682,8 @@
     return `<p class="tt__meta">${day(w.d)}${w.n ? ` · ${num(w.n)} people` : ''}${fw}</p>` +
       `<table class="tt__tab pol-tt"><thead><tr><th></th><th>Projection</th><th>Voting intention</th><th>Gap</th></tr></thead><tbody>${rows}</tbody></table>` +
       (w.st === 'projection_only' ? '<p class="tt__note">No voting intention was published with this poll.</p>' : '') +
-      (w.st === 'verified_date' ? `<p class="tt__note">Wahlrecht.de lists voting intention under ${dayS(w.md)}; FGW&rsquo;s release confirms one survey.</p>` : '');
+      (w.st === 'verified_date' ? `<p class="tt__note">FGW&rsquo;s file dates this voting intention ${dayS(w.md)}; FGW&rsquo;s release confirms the survey.</p>` : '') +
+      (w.am ? `<p class="tt__note">The ${w.am === 'mood' ? 'voting intention' : 'projection'} is missing in FGW&rsquo;s file and comes from FGW&rsquo;s release of that day.</p>` : '');
   }
   function spoken(w) {
     const ks = VIEW.shown.filter((k) => w.v[k] && (w.v[k].p != null || w.v[k].m != null)).slice(0, 10);
@@ -668,7 +720,7 @@
 
   // the headline of each chart, from the polls and parties shown
   function leader(w, key, ks) {
-    const r = ks.filter((k) => k !== 'others' && val(w, k, key) != null).map((k) => ({ k, v: val(w, k, key) })).sort((a, b) => b.v - a.v);
+    const r = ks.filter((k) => val(w, k, key) != null).map((k) => ({ k, v: val(w, k, key) })).sort((a, b) => b.v - a.v);
     if (!r.length) return '';
     if (r.length === 1) return `${cap(THE[r[0].k])} stood at ${pct(r[0].v)}`;
     if (r[0].v === r[1].v) return `${cap(THE[r[0].k])} and ${THE[r[1].k]} were level on ${pct(r[0].v)}`;
@@ -677,17 +729,17 @@
   function drawTexts() {
     const { rows, shown } = VIEW;
     const first = rows[0], last = rows[rows.length - 1];
-    const range = `${day(first.d)} to ${day(last.d)}`;
+    const range = `${CITE}, surveys from ${day(first.f0 || first.d)} to ${day(last.f1 || last.d)}`;
     const withMood = rows.filter((w) => w.st !== 'projection_only');
-    $('#proj-text').textContent = `In the projection of ${day(last.d)}: ${leader(last, 'p', shown).replace(/^./, (c) => c.toLowerCase())}.`;
+    $('#proj-text').textContent = `In the projection of ${day(last.d)}: ${leader(last, 'p', shown).replace(/^The /, 'the ')}.`;
     $('#proj-note').textContent = `${range} · ${num(rows.length)} ${rows.length === 1 ? 'projection' : 'projections'}`;
     const lm = withMood[withMood.length - 1];
-    $('#mood-text').textContent = lm ? `On voting intention, ${day(lm.d)}: ${leader(lm, 'm', shown).replace(/^./, (c) => c.toLowerCase())}.` : 'No voting intention was published in this period.';
+    $('#mood-text').textContent = lm ? `On voting intention, ${day(lm.d)}: ${leader(lm, 'm', shown).replace(/^The /, 'the ')}.` : 'No voting intention was published in this period.';
     const gaps = rows.length - withMood.length;
     $('#mood-note').textContent = `${range} · ${num(withMood.length)} ${withMood.length === 1 ? 'poll' : 'polls'} with voting intention` +
       (gaps ? ` · ${gaps} without (${andList(rows.filter((w) => w.st === 'projection_only').map((w) => dayS(w.d)))}): the lines break there` : '');
     // the gap: the party with the highest and the party with the lowest mean gap among those shown
-    const st = shown.filter((k) => k !== 'others' || shown.length === 1).map((k) => {
+    const st = shown.map((k) => {
       const g = rows.map((w) => val(w, k, 'g')).filter((v) => v != null);
       return { k, n: g.length, up: g.filter((v) => v > 0).length, down: g.filter((v) => v < 0).length, eq: g.filter((v) => v === 0).length, mean: d3.mean(g) };
     }).filter((s) => s.n);
@@ -709,18 +761,18 @@
   }
   function drawTable() {
     if (!$('#table-details').open) { $('#table').innerHTML = ''; return; }
-    $('#table').innerHTML = table([['Published'], ['Party'], ['Projection', 1], ['Voting intention', 1], ['Gap, points', 1]],
-      tableRows().reverse().map(([w, k, r]) => `<tr><td class="date">${dayS(w.d)}</td><td>${esc(D.P[k].n)}</td><td class="num"${r.p == null ? ` title="${MISSING[r.px] || ''}"` : ''}>${pct(r.p)}</td><td class="num"${r.m == null ? ` title="${MISSING[r.mx] || ''}"` : ''}>${pct(r.m)}</td><td class="num">${pp(r.g)}</td></tr>`));
+    $('#table').innerHTML = table([['Published'], ['Interviews'], ['Party'], ['Projection', 1], ['Voting intention', 1], ['Gap, points', 1]],
+      tableRows().reverse().map(([w, k, r]) => `<tr><td class="date">${dayS(w.d)}</td><td class="date">${periodS(w) || '–'}</td><td>${esc(D.P[k].n)}</td><td class="num"${r.p == null ? ` title="${MISSING[r.px] || ''}"` : ''}>${pct(r.p)}</td><td class="num"${r.m == null ? ` title="${MISSING[r.mx] || ''}"` : ''}>${pct(r.m)}</td><td class="num">${pp(r.g)}</td></tr>`));
   }
   function csvText() {
     const q = (s) => (s == null ? '' : /[",\n]/.test(String(s)) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
-    const head = ['published_at', 'pollster', 'party', 'label_as_listed', 'projection_pct', 'voting_intention_pct', 'gap_pp', 'projection_missing', 'voting_intention_missing', 'respondents', 'fieldwork_from', 'fieldwork_to', 'pairing'];
-    const lines = tableRows().map(([w, k, r]) => [w.d, 'Forschungsgruppe Wahlen', D.P[k].n, r.l, r.p, r.m, r.g, r.px, r.mx, w.n, w.f0, w.f1, w.st].map(q).join(','));
+    const head = ['source', 'published_at', 'survey_from', 'survey_to', 'respondents', 'party', 'projection_pct', 'voting_intention_pct', 'gap_pp', 'projection_missing', 'voting_intention_missing', 'pairing', 'fgw_release'];
+    const lines = tableRows().map(([w, k, r]) => [CITE, w.d, w.f0, w.f1, w.n, D.P[k].n, r.p, r.m, r.g, r.px, r.mx, w.st, w.ru].map(q).join(','));
     return [head.join(','), ...lines].join('\r\n') + '\r\n';
   }
   function drawDownload() {
     const n = tableRows().length;
-    $('#csv-note').textContent = `${num(n)} rows: ${VIEW.shown.length === VIEW.listed.length ? 'every party listed' : andList(VIEW.shown.map((k) => D.P[k].n))}, ${dayS(VIEW.rows[0].d)} to ${dayS(VIEW.rows[VIEW.rows.length - 1].d)}. Source: Forschungsgruppe Wahlen: Politbarometer, via Wahlrecht.de.`;
+    $('#csv-note').textContent = `${num(n)} rows: ${VIEW.shown.length === VIEW.listed.length ? 'every party listed' : andList(VIEW.shown.map((k) => D.P[k].n))}, ${dayS(VIEW.rows[0].d)} to ${dayS(VIEW.rows[VIEW.rows.length - 1].d)}. Source: ${CITE}; every row carries the survey period of its poll.`;
   }
 
   function drawMain() {
@@ -745,7 +797,7 @@
     $('#often-key').innerHTML = `<span><i class="pol-keybox pol-keybox--lo"></i>projection lower</span><span><i class="pol-keybox pol-keybox--eq"></i>the same</span><span><i class="pol-keybox pol-keybox--hi"></i>projection higher</span>`;
     $('#often').innerHTML = table([['Party'], [cap(unit), 1], ['Lower', 1], ['Same', 1], ['Higher', 1], ['Share'], ['Mean', 1], ['Median', 1], ['Size', 1]],
       rows.map((s) => `<tr><th scope="row">${sw(s.k)}${esc(D.P[s.k].n)}</th><td class="num">${num(s.n)}</td><td class="num">${num(s.down)}</td><td class="num">${num(s.eq)}</td><td class="num">${num(s.up)}</td><td class="pol-barcell">${bar(s)}</td><td class="num">${pp(s.mean, 2)}</td><td class="num">${pp(s.med, 1)}</td><td class="num">${s.mabs.toFixed(2)}</td></tr>`));
-    const main = rows.filter((s) => s.k !== 'others' && s.n >= 20);
+    const main = rows.filter((s) => s.n >= 20);
     const hi = [...main].sort((a, b) => b.mean - a.mean)[0], lo = [...main].sort((a, b) => a.mean - b.mean)[0];
     const big = [...main].sort((a, b) => b.mabs - a.mabs)[0], small = [...main].sort((a, b) => a.mabs - b.mabs)[0];
     const waves = rows.length ? rows[0].waves : 0;
@@ -756,7 +808,7 @@
       : '';
   }
 
-  // ---------- B: since 2002 ----------
+  // ---------- B: since 2004 ----------
   function drawSince() {
     const k = state.sinceParty, el = $('#since');
     const tip = el._tip || (el._tip = tooltip(el));
@@ -766,9 +818,9 @@
     const m = { t: 24, r: 10, b: 30, l: narrow ? 34 : 40 };
     el.querySelectorAll('svg').forEach((s) => s.remove());
     const svg = d3.select(el).insert('svg', ':first-child').attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img')
-      .attr('aria-label', `The gap between projection and voting intention for ${D.P[k].n}, poll by poll and year by year since 2002. The figures are in the table below.`);
-    const x = d3.scaleTime().domain([parseD('2002-01-01'), d3.timeMonth.offset(D.waves[D.waves.length - 1].t, 1)]).range([m.l, w - m.r]);
-    const all = D.waves.flatMap((wv) => ['cdu_csu', 'spd', 'gruene', 'fdp', 'linke', 'afd', 'others'].map((p) => val(wv, p, 'g'))).filter((v) => v != null);
+      .attr('aria-label', `The gap between projection and voting intention for ${D.P[k].n}, poll by poll and year by year since 2004. The figures are in the table below.`);
+    const x = d3.scaleTime().domain([parseD('2004-01-01'), d3.timeMonth.offset(D.waves[D.waves.length - 1].t, 1)]).range([m.l, w - m.r]);
+    const all = D.waves.flatMap((wv) => NEAR_PARTIES.map((p) => val(wv, p, 'g'))).filter((v) => v != null);
     const lim = Math.max(5, 2 * Math.ceil(d3.max(all, Math.abs) / 2));
     const y = d3.scaleLinear().domain([-lim, lim]).range([h - m.b, m.t]);
     const g = svg.append('g').attr('class', 'grid');
@@ -789,7 +841,13 @@
       svg.append('rect').attr('class', `pol-band pol-f-${k}`).attr('x', a + 1).attr('width', Math.max(1, b - a - 2)).attr('y', y(s.q3)).attr('height', Math.max(1.5, y(s.q1) - y(s.q3)));
     });
     svg.append('g').selectAll('circle').data(pts).join('circle').attr('class', `pol-obs pol-f-${k}`).attr('r', narrow ? 1.5 : 1.9).attr('cx', (p) => x(p.w.t)).attr('cy', (p) => y(p.v));
-    years.forEach((s) => {
+    if (state.lines === 'smooth') {
+      const tr = D.waves.map((wv) => ({ w: wv, v: val(wv, k, 'sg') })).filter((q) => q.v != null), parts = [];
+      tr.forEach((q, i) => { if (!i || (q.w.t - tr[i - 1].w.t) / 864e5 > SMOOTH_BREAK) parts.push([]); parts[parts.length - 1].push(q); });
+      const trend = d3.line().x((d) => x(d.w.t)).y((d) => y(d.v)).curve(d3.curveMonotoneX);
+      parts.forEach((part) => { svg.append('path').attr('class', 'pol-line pol-trend-halo').attr('d', trend(part)); svg.append('path').attr('class', `pol-line pol-trend pol-s-${k}`).attr('d', trend(part)); });
+    }
+    else years.forEach((s) => {
       const a = x(parseD(s.gk + '-01-01')), b = Math.min(w - m.r, x(parseD((+s.gk + 1) + '-01-01')));
       svg.append('line').attr('class', 'pol-median').attr('x1', a + 1).attr('x2', b - 1).attr('y1', y(s.med)).attr('y2', y(s.med));
     });
@@ -809,7 +867,7 @@
     const per = D.stats.filter((s) => s.g === 'period' && s.w === 'poll' && s.k === k);
     const win = D.stats.filter((s) => s.g === 'mode_window' && s.w === 'poll' && s.k === k);
     const before = win.find((s) => s.gk === 'telephone'), after = win.find((s) => s.gk === 'telephone_online');
-    const pl = (ep) => (ep.startsWith('1998') ? 'January to September 2002' : ep.endsWith('–') ? `since the ${ep.slice(0, 4)} election` : ep);
+    const pl = (ep) => (ep.startsWith('2002') ? 'January 2004 to September 2005' : ep.endsWith('–') ? `since the ${ep.slice(0, 4)} election` : ep);
     const a = per[0], z = per[per.length - 1];
     let text = pts.length ? `${D.P[k].n}: ${num(pts.length)} polls with both figures, ${day(pts[0].w.d)} to ${day(pts[pts.length - 1].w.d)}.` : '';
     if (a && z && a !== z) text += ` The median gap was ${pp(a.med, 1)} ${points(a.med)} in ${pl(a.gk)} (${a.n} polls) and ${pp(z.med, 1)} ${pl(z.gk)} (${z.n} polls).`;
@@ -822,7 +880,7 @@
     const modes = D.stats.filter((s) => s.g === 'mode' && s.w === 'poll' && s.k === k);
     const mname = { telephone: 'telephone', telephone_online: 'telephone and online' };
     $('#since-table').innerHTML = table([[esc(D.P[k].n)], ['Polls with both figures', 1], ['Polls in the period', 1], ['Median gap', 1], ['Middle half', 1], ['Mean gap', 1], ['Mean size', 1], ['Polls counted']],
-      [...per.map((s) => rowOf(s, 'Electoral period ' + (s.gk.startsWith('1998') ? '1998–2002 (from January 2002)' : s.gk))),
+      [...per.map((s) => rowOf(s, 'Electoral period ' + (s.gk.startsWith('2002') ? '2002–2005 (from January 2004)' : s.gk))),
         ...modes.map((s) => rowOf(s, 'All polls by ' + mname[s.gk])),
         ...win.map((s) => rowOf(s, `24 months ${s.gk === 'telephone' ? 'before' : 'from'} ${dayS(D.modeChange)}, by ${mname[s.gk]}`))]);
   }
@@ -908,7 +966,7 @@
     const h = m.t + rh * (rows.length + 1) + m.b;
     el.querySelectorAll('svg').forEach((s) => s.remove());
     const svg = d3.select(el).insert('svg', ':first-child').attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img')
-      .attr('aria-label', 'Mean distance from the election result, in percentage points, of voting intention and of the projection, for each federal election since 2002. The figures are in the table below.');
+      .attr('aria-label', 'Mean distance from the election result, in percentage points, of voting intention and of the projection, for each federal election since 2005. The figures are in the table below.');
     const x = d3.scaleLinear().domain([0, Math.ceil(d3.max(rows, (r) => Math.max(r.me, r.pe)) + 0.2)]).range([m.l, w - m.r]);
     const g = svg.append('g').attr('class', 'grid');
     x.ticks(narrow ? 4 : 6).forEach((v) => {
@@ -943,7 +1001,7 @@
     $('#result-text').textContent = all
       ? `In ${all.elp === all.el ? `all ${all.el}` : `${all.elp} of ${all.el}`} elections from ${rows[0].y} to ${rows[rows.length - 1].y}, the projection was closer to the result on average than voting intention. Counting each election once, voting intention was ${all.me.toFixed(1)} points from the result and the projection ${all.pe.toFixed(1)}. Party by party, the projection was closer ${all.pc} times, voting intention ${all.mc} times, and ${all.eq} times they were equally close.`
       : '';
-    $('#result-note').textContent = `Compared: ${setName}; the other parties are kept apart, in the table. Each poll was published ${days.length === 1 ? `${days[0]} days` : `${d3.min(days)} to ${d3.max(days)} days`} before election day, and people may change their minds in between. Seven elections describe what happened; they do not prove a rule. ` +
+    $('#result-note').textContent = `Compared: ${setName}. Each poll was published ${days.length === 1 ? `${days[0]} days` : `${d3.min(days)} to ${d3.max(days)} days`} before election day, and people may change their minds in between. Six elections describe what happened; they do not prove a rule. ` +
       (main ? '2021: the final result as declared in 2021.' : '2021: the result after the partial rerun in Berlin of February 2024.');
     const acc = D.acc.filter(pick);
     $('#result-table').innerHTML = table([['Election'], ['Party'], ['Voting intention', 1], ['Projection', 1], ['Result', 1], ['Voting intention, distance', 1], ['Projection, distance', 1], ['Closer']],
@@ -1025,9 +1083,9 @@
       }
     }
     $('#conv-text').textContent = text;
-    const sets = d3.groups(D.distEl.filter((r) => r.k === 'all'), (r) => r.ks).map(([ks, rs]) => `${[...new Set(rs.map((r) => r.y))].join(', ')}: ${andList(ks.split(' ').map((q) => SHORT[q] === 'Left' ? 'the Left' : D.P[q].n))}`);
+    const sets = d3.groups(D.distEl.filter((r) => r.k === 'all'), (r) => r.ks).map(([ks, rs]) => `${[...new Set(rs.map((r) => r.y))].join(', ')}: ${andList(ks.split(' ').map((q) => D.P[q].n))}`);
     $('#conv-note').textContent = (allP ? `Per election, only the parties with both figures in every poll before it are averaged, so each line compares the same parties throughout (${sets.join('; ')}). ` : 'A line above 0 means the figure was higher than the party’s result, below 0 lower. Averages of signed differences can hide misses in both directions; the table gives the distance too. ') +
-      'This looks back with hindsight: a poll measures opinion at the time, not on election day, so a distance from the result is not an error of the poll. The cycle that ended in 2002 starts in January 2002. 2021: the result as declared in 2021.';
+      'This looks back with hindsight: a poll measures opinion at the time, not on election day, so a distance from the result is not an error of the poll. The cycle that ended in 2005 starts in January 2004. 2021: the result as declared in 2021.';
     const rowsT = [...sum.map((r) => ({ ...r, y: 'All' })), ...per.sort((p1, p2) => p1.y - p2.y)].sort((p1, p2) => (p1.y === 'All' ? -1 : p2.y === 'All' ? 1 : p1.y - p2.y) || p2.b - p1.b);
     $('#conv-table').innerHTML = table([['Election'], ['Days to the election'], ['Polls', 1], ['Voting intention, distance', 1], ['Projection, distance', 1]].concat(allP ? [] : [['Voting intention minus result', 1], ['Projection minus result', 1]]),
       rowsT.map((r) => `<tr><th scope="row">${r.y === 'All' ? `All (${r.e})` : r.y}</th><td>${DAYS[r.b]}</td><td class="num">${r.n}</td><td class="num">${r.md == null ? '–' : r.md.toFixed(2)}</td><td class="num">${r.pd == null ? '–' : r.pd.toFixed(2)}</td>${allP ? '' : `<td class="num">${pp(r.me, 2)}</td><td class="num">${pp(r.pe, 2)}</td>`}</tr>`));
@@ -1037,34 +1095,37 @@
   function drawMethod() {
     const M = D.meta, ver = D.waves.filter((w) => w.st === 'verified_date'), only = D.waves.filter((w) => w.st === 'projection_only');
     const rowsOf2 = (k, key) => Object.values(D.waves).filter((w) => w.v[k] && w.v[k][key] != null);
-    const labels = d3.groups(rowsOf2('linke', 'p'), (w) => w.v.linke.l);
-    const left = labels.map(([l, ws]) => ({ l, d1: ws[ws.length - 1].d }));
     const own = ['afd', 'piraten', 'fw', 'bsw'].map((k) => { const ws = rowsOf2(k, 'p'); return { k, n: ws.length, d0: ws[0].d, d1: ws[ws.length - 1].d }; }).sort((a, b) => (a.d0 < b.d0 ? -1 : 1));
-    const othersFrom = rowsOf2('others', 'm')[0].d;
-    const q = D.waves.filter((w) => w.v.others && w.v.others.mx === 'question_mark').length;
+    const withPeriod = D.waves.filter((w) => w.f0).length, noPeriod = D.waves.filter((w) => !w.f0);
+    const halves = D.waves.filter((w) => Object.values(w.v).some((r) => (r.p != null && r.p % 1) || (r.m != null && r.m % 1)));
+    const added = D.waves.filter((w) => w.am);
     const modeEvent = D.events.find((e) => e.k === 'survey_mode');
     $('#glossary').innerHTML = `
 <dt>Voting intention and projection</dt>
 <dd>Both come from the same <i>Politbarometer</i> survey by Forschungsgruppe Wahlen (FGW). <b>Voting intention</b> (<i lang="de">politische Stimmung</i>) is the weighted result of the Sunday question. The weights correct for how likely people were to be selected and adjust the sample to the electorate by age, sex and education. The <b>projection</b> (<i lang="de">Projektion</i>) is a second step: FGW&rsquo;s model also uses answers about party ties, political beliefs and tactical considerations. FGW does not publish how much each of these contributes, so this page makes no claim about it. See FGW&rsquo;s <a href="${FGW}FAQ/">FAQ</a> and <a href="${FGW}Rund_um_die_Meinungsforschung/Methodik_Politbarometer/">survey methodology</a>.</dd>
 <dt>The gap</dt>
-<dd>Projection minus voting intention for the same party in the same poll, in percentage points, from the figures as published (mostly whole numbers, sometimes halves). Where a party has only one of the two figures there is no gap; nothing is estimated, interpolated or worked out by subtraction, and no poll is made to add up to 100%. The gap describes two readings of one survey. It does not show that individual voters switched parties.</dd>
+<dd>Projection minus voting intention for the same party in the same poll, in percentage points, from the figures as FGW published them. Nearly all are whole numbers; ${halves.length} ${halves.length === 1 ? 'poll has' : 'polls have'} half points (${andList(halves.map((w) => dayS(w.d)))}). Where a party has only one of the two figures there is no gap; nothing is estimated, interpolated or worked out by subtraction, and no poll is made to add up to 100%. The gap describes two readings of one survey. It does not show that individual voters switched parties.</dd>
 <dt>The polls</dt>
-<dd>${num(M.releases)} releases from ${day(M.first_release)} to ${day(M.last_release)}, ${num(M.paired_releases)} of them with both measures. ${only.length} have a projection only, each just before a federal election (${andList(only.map((w) => day(w.d)))}); they are left out of every comparison of the two measures. The dates on the charts are publication dates. The lines join consecutive polls that have a figure and break where one is missing; a single figure between two gaps is a dot.</dd>
-<dt>Dates that differ between the two tables</dt>
-<dd>The two measures are paired only when both tables list the same date. ${ver.length} voting-intention rows carry another date than the projection of the same survey; each is paired because FGW&rsquo;s own release confirms it: ${ver.map((w) => `<a href="${esc(w.ev)}">${day(w.d)}</a> (listed under ${dayS(w.md)})`).join(', ')}. No poll is ever paired by the nearest date.</dd>
-<dt>Parties, and &ldquo;Others&rdquo;</dt>
-<dd>CDU and CSU are published together. The Left is one series; the tables list it as ${left.map((l, i) => `${esc(l.l)} ${i === left.length - 1 ? 'since' : 'until ' + dMonth(parseD(l.d1))}`).join(', ')}, and the download keeps the name as listed. &ldquo;Others&rdquo; is everything without a figure of its own in that poll, so its composition changes: ${andList(own.map((p) => `${THE[p.k]} ${p.d1 === M.last_release ? `has a figure of its own since ${day(p.d0)}` : `had one in ${p.n} polls between ${day(p.d0)} and ${day(p.d1)}`}`))}. Until ${dMonth(parseD(othersFrom))} the voting-intention table has no figure for other parties.${q ? ` In ${q} polls voting intention for other parties is listed as &ldquo;?&rdquo;.` : ''}</dd>
+<dd><i>Politbarometer</i> is a programme of the German public broadcaster <a href="https://www.zdf.de/magazine/politbarometer-344">ZDF</a>; Forschungsgruppe Wahlen (FGW) in Mannheim conducts the surveys for ZDF. This page holds ${num(M.releases)} polls published from ${day(M.first_release)} to ${day(M.last_release)}, ${num(M.paired_releases)} of them with both measures. ${only.length} have a projection only, each just before a federal election (${andList(only.map((w) => day(w.d)))}); they are left out of every comparison of the two measures. FGW&rsquo;s files go back to 1991; the page starts in January 2004, the first year of FGW&rsquo;s own archive of releases. The dates on the charts are publication dates. The lines join consecutive polls that have a figure and break where one is missing; a single figure between two gaps is a dot.</dd>
+<dt>Survey period and people interviewed</dt>
+<dd>FGW&rsquo;s two files give one date per poll and neither the survey period nor the number of people interviewed. Both are taken from FGW&rsquo;s own release of the same date, in its <a href="${FGW_ARCHIVE}">archive</a>: ${num(withPeriod)} of ${num(M.releases)} polls. For the other ${noPeriod.length} the archive has no release that carries that date (${andList([...d3.rollup(noPeriod, (v) => v.length, (w) => w.d.slice(0, 4))].map(([y, n]) => `${n} in ${y}`))}); they are cited by their publication date.</dd>
+<dt>Corrections to FGW&rsquo;s files</dt>
+<dd>The two measures are paired only when both files give the same date; no poll is ever paired by the nearest date. A slip in the files is corrected only where FGW&rsquo;s own release shows it: ${ver.map((w) => `the voting intention of the poll of <a href="${esc(w.ev)}">${day(w.d)}</a> is dated ${day(w.md)} in FGW&rsquo;s file`).concat(added.map((w) => `the ${w.am === 'mood' ? 'voting-intention' : 'projection'} file has no row for ${day(w.d)}, and its figures are taken from the text of <a href="${esc(w.ae)}">FGW&rsquo;s release of that day</a>`)).join('; ')}. A note in a cell of FGW&rsquo;s file is not a figure and counts as missing.</dd>
+<dt>Parties</dt>
+<dd>The parties carry the German names of FGW&rsquo;s files. CDU and CSU are published together. &ldquo;Linke&rdquo; is one column: the party stood as PDS until 2005 and as Die Linke.PDS until 2007. ${cap(andList(own.map((p) => `${THE[p.k]} ${p.d1 === M.last_release ? `${ITS(p.k) === 'their' ? 'have' : 'has'} a figure of ${ITS(p.k)} own since ${day(p.d0)}` : `had a figure of ${ITS(p.k)} own in ${p.n} polls between ${day(p.d0)} and ${day(p.d1)}`}`)))}. FGW&rsquo;s files hold no figure for the other parties together, and none is worked out here by subtraction, so the shares of a poll do not add up to 100%.</dd>
+<dt>Smoothed lines</dt>
+<dd>The switch &ldquo;Smoothed&rdquo; draws a trend on top of the published figures, which stay visible as thin lines. The trend is a LOESS curve: for each poll, a straight line is fitted to the ${SMOOTH_K} nearest polls of the same party, with nearer polls counting for more (tricube weights), and the trend is that line&rsquo;s value on the poll&rsquo;s date. A party&rsquo;s trend starts afresh where its figures are more than ${SMOOTH_BREAK} days apart, and stretches of fewer than ${SMOOTH_MIN} polls get none. The trend of the gap is fitted to the gap itself. It is a reading aid that I calculate; FGW does not publish it, and every number in the text, the readout, the tables and the download is the published figure.</dd>
 <dt>Survey mode</dt>
 <dd>Until December 2023 FGW describes the interviews as conducted by telephone. From the poll published on ${day(M.mode_change)} it describes them as conducted &ldquo;by telephone and online&rdquo; (<i lang="de">telefonisch und online</i>; <a href="${esc(modeEvent.u)}">FGW, January 2024</a>).</dd>
 <dt>Days to the election</dt>
 <dd>Each poll is assigned to the next federal election that took place, counting calendar days from publication to election day, in six intervals: 1&ndash;14, 15&ndash;30, 31&ndash;90, 91&ndash;180, 181&ndash;365 and more than 365 days. The polls of one election and interval are averaged, then every election counts once. Polls after the latest election join once the next one has taken place.</dd>
 <dt>Closer to the result</dt>
-<dd>For each federal election the last poll with both measures published in the 14 days before. Official results are valid second votes for Germany as a whole from the <a href="https://www.bundeswahlleiterin.de/dam/jcr/397735e3-0585-46f6-a0b5-2c60c5b83de6/btw_ab49_gesamt.pdf">Federal Returning Officer</a>; the votes of CDU and CSU are added before dividing, and nothing is rounded before comparing. The distance is the absolute difference between a figure and the result; per election it is averaged over the parties, and the elections are then averaged. &ldquo;Others&rdquo; is kept apart. For 2021 the main comparison uses the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/archiv/ergebnisse/bund-99.html">final result as declared in 2021</a> (46,442,023 valid second votes); the switch repeats it with the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html">result after the partial rerun in Berlin</a> (46,298,387).</dd>
+<dd>For each federal election the last poll with both measures published in the 14 days before. Official results are valid second votes for Germany as a whole from the <a href="https://www.bundeswahlleiterin.de/dam/jcr/397735e3-0585-46f6-a0b5-2c60c5b83de6/btw_ab49_gesamt.pdf">Federal Returning Officer</a>; the votes of CDU and CSU are added before dividing, and nothing is rounded before comparing. The distance is the absolute difference between a figure and the result; per election it is averaged over the parties, and the elections are then averaged. For 2021 the main comparison uses the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/archiv/ergebnisse/bund-99.html">final result as declared in 2021</a> (46,442,023 valid second votes); the switch repeats it with the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html">result after the partial rerun in Berlin</a> (46,298,387).</dd>
 <dt>Towards the result</dt>
-<dd>Every poll with both measures is compared with the official result of the next federal election that took place, in the same six intervals of days. Per election and party the polls of an interval are averaged; &ldquo;All parties&rdquo; is the mean over the parties that have both figures in every poll before that election; then every election counts once. &ldquo;Others&rdquo; is left out. For 2021 the result as declared in 2021 is used.</dd>
+<dd>Every poll with both measures is compared with the official result of the next federal election that took place, in the same six intervals of days. Per election and party the polls of an interval are averaged; &ldquo;All parties&rdquo; is the mean over the parties that have both figures in every poll before that election; then every election counts once. For 2021 the result as declared in 2021 is used.</dd>
 <dt>Sources</dt>
-<dd><i>Forschungsgruppe Wahlen: Politbarometer</i>, surveys for ZDF; each figure belongs to the survey period given with its poll. The figures were read from the tables kept by Wahlrecht.de: <a href="${WR}politbarometer.htm">projection</a> and <a href="${WR}politbarometer/stimmung.htm">voting intention</a>, with their archives back to 2002. Election results: Die Bundeswahlleiterin. The figures behind every chart are in <a href="${BASE}data/series.json">series.json</a>, <a href="${BASE}data/gap_stats.json">gap_stats.json</a>, <a href="${BASE}data/countdown.json">countdown.json</a>, <a href="${BASE}data/accuracy.json">accuracy.json</a> and <a href="${BASE}data/result_distance.json">result_distance.json</a>. The pages were last read on ${M.fetched_at ? dayS(M.fetched_at.slice(0, 10)) : '–'}.</dd>`;
-    $('#credit').textContent = 'Europe’s Divides · Data: Forschungsgruppe Wahlen (Politbarometer) via Wahlrecht.de, Die Bundeswahlleiterin · Built by Thomas Massie';
+<dd><i>Forschungsgruppe Wahlen: Politbarometer</i>, with the survey period of each poll, as FGW asks; the surveys are conducted for ZDF. Party shares: FGW&rsquo;s long-term series, the files <a href="${FGW_FILES}1_Projektion.xlsx">1_Projektion.xlsx</a> and <a href="${FGW_FILES}2_Stimmung.xlsx">2_Stimmung.xlsx</a>. Survey periods and people interviewed: FGW&rsquo;s <a href="${FGW_ARCHIVE}">releases</a>. Election results: Die Bundeswahlleiterin. The figures behind every chart are in <a href="${BASE}data/series.json">series.json</a>, <a href="${BASE}data/gap_stats.json">gap_stats.json</a>, <a href="${BASE}data/countdown.json">countdown.json</a>, <a href="${BASE}data/accuracy.json">accuracy.json</a> and <a href="${BASE}data/result_distance.json">result_distance.json</a>. FGW&rsquo;s files were last read on ${M.fetched_at ? dayS(M.fetched_at.slice(0, 10)) : '–'}.</dd>`;
+    $('#credit').textContent = 'Europe’s Divides · Data: Forschungsgruppe Wahlen: Politbarometer (surveys for ZDF), Die Bundeswahlleiterin · Built by Thomas Massie';
   }
 
   // ---------- start ----------
@@ -1085,17 +1146,21 @@
       a.dataset.url = URL.createObjectURL(new Blob(['\ufeff' + csvText()], { type: 'text/csv;charset=utf-8' }));
       a.href = a.dataset.url;
     });
+    const LINES = [['raw', 'As published'], ['smooth', 'Smoothed']];
+    fillSeg($('#lines'), LINES, 'lines');
+    on(['lines'], drawMain);
     computeView();
     onWidth($('#proj'), drawMain);
 
-    fillSeg($('#often-scope'), [['all', 'Since 2002'], ['since_2017', `Since ${d3.timeFormat('%b %Y')(parseD(D.meta.default_from))}`]], 'oftenScope');
+    fillSeg($('#often-scope'), [['all', 'Since 2004'], ['since_2017', `Since ${d3.timeFormat('%b %Y')(parseD(D.meta.default_from))}`]], 'oftenScope');
     fillSeg($('#often-weight'), [['poll', 'Each poll once'], ['month', 'Each month once']], 'oftenWeight');
     on(['oftenScope', 'oftenWeight'], drawOften);
     drawOften();
 
-    fillSeg($('#since-party'), ['cdu_csu', 'spd', 'gruene', 'fdp', 'linke', 'afd', 'others'].map((k) => [k, SHORT[k] === 'Left' ? 'The Left' : D.P[k].n]), 'sinceParty');
+    fillSeg($('#since-party'), NEAR_PARTIES.map((k) => [k, D.P[k].n]), 'sinceParty');
     const reSince = onWidth($('#since'), drawSince);
-    on(['sinceParty'], reSince);
+    fillSeg($('#since-lines'), LINES, 'lines');
+    on(['sinceParty', 'lines'], reSince);
 
     fillSeg($('#near-measure'), [['size', 'Size of the gap'], ['direction', 'Direction']], 'nearMeasure');
     fillSeg($('#near-variant'), [['all', 'All elections'], ['same_cycles', 'Same elections throughout'], ['no_early', 'Without 2005 and 2025']], 'nearVariant');
@@ -1107,7 +1172,7 @@
     const reResult = onWidth($('#result'), drawResult);
     on(['resultSet', 'resultVersion'], reResult);
 
-    fillSeg($('#conv-party'), [['all', 'All parties']].concat(NEAR_PARTIES.map((k) => [k, SHORT[k] === 'Left' ? 'The Left' : D.P[k].n])), 'convParty');
+    fillSeg($('#conv-party'), [['all', 'All parties']].concat(NEAR_PARTIES.map((k) => [k, D.P[k].n])), 'convParty');
     fillSeg($('#conv-variant'), [['all', 'All elections'], ['same_cycles', 'Same elections throughout']], 'convVariant');
     const reConv = onWidth($('#conv'), drawConv);
     on(['convParty', 'convVariant'], reConv);
